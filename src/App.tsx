@@ -19,6 +19,7 @@ import { ConfirmModal } from './components/ConfirmModal';
 import { AccountModal } from './components/AccountModal';
 import { InstallAppBanner } from './components/InstallAppBanner';
 import { Toast } from './components/Toast';
+import { useKeyboardOpen } from './hooks/useKeyboardOpen';
 import { usePwaInstall } from './hooks/usePwaInstall';
 import type {
   ActiveTab,
@@ -94,6 +95,7 @@ function mapGoogleAuthError(error: unknown): string | null {
 export default function App() {
   const initialData = useMemo(() => loadStoredData(), []);
   const pwaInstall = usePwaInstall();
+  const keyboardOpen = useKeyboardOpen();
 
   // Auth & cloud sync state
   const [user, setUser] = useState<User | null>(null);
@@ -824,6 +826,7 @@ export default function App() {
           <WorkoutView
             workoutName={workoutName}
             sets={sets}
+            keyboardOpen={keyboardOpen}
             onWorkoutNameChange={setWorkoutName}
             onOpenTemplates={() => setTemplatesModalOpen(true)}
             onOpenAddModal={() => {
@@ -865,7 +868,11 @@ export default function App() {
         )}
       </main>
 
-      <BottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
+      <BottomNav
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        keyboardOpen={keyboardOpen}
+      />
 
       {/* Modals */}
       <AccountModal
