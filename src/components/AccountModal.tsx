@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { User } from 'firebase/auth';
-import { Cloud, Loader2, LogOut } from 'lucide-react';
+import { Cloud, Download, Loader2, LogOut, Share } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 
 interface AccountModalProps {
@@ -10,6 +10,10 @@ interface AccountModalProps {
   authError: string | null;
   workoutsCount: number;
   templatesCount: number;
+  canShowInstallUi: boolean;
+  canPromptInstall: boolean;
+  isIosSafari: boolean;
+  onInstallApp: () => void;
   onClose: () => void;
   onSignInGoogle: () => void;
   onSignOut: () => void;
@@ -50,6 +54,10 @@ export function AccountModal({
   authError,
   workoutsCount,
   templatesCount,
+  canShowInstallUi,
+  canPromptInstall,
+  isIosSafari,
+  onInstallApp,
   onClose,
   onSignInGoogle,
   onSignOut,
@@ -195,6 +203,43 @@ export function AccountModal({
             )}
             <span>{authBusy ? 'Выполняется вход…' : 'Войти через Google'}</span>
           </button>
+        </div>
+      )}
+
+      {canShowInstallUi && (
+        <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0F1115] p-3">
+          <img
+            src="./icons/icon-192.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 rounded-lg"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-bold text-[#F4F5F7]">
+              Приложение на экран телефона
+            </div>
+            <div className="mt-0.5 text-[11px] leading-snug text-[#9BA1AE]">
+              {canPromptInstall ? (
+                'Быстрый запуск без адресной строки'
+              ) : isIosSafari ? (
+                <span className="inline-flex flex-wrap items-center gap-1">
+                  <Share className="inline h-3 w-3 text-[#10E881]" aria-hidden="true" />
+                  <span>Поделиться → На экран «Домой»</span>
+                </span>
+              ) : null}
+            </div>
+          </div>
+          {canPromptInstall && (
+            <button
+              type="button"
+              onClick={onInstallApp}
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#10E881] px-2.5 text-xs font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.97]"
+            >
+              <Download className="h-3.5 w-3.5" strokeWidth={2.3} aria-hidden="true" />
+              <span>Установить</span>
+            </button>
+          )}
         </div>
       )}
     </ModalShell>

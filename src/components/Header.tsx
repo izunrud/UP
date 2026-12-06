@@ -37,7 +37,7 @@ export function Header({
   const showPhoto = Boolean(user?.photoURL && failedPhotoUrl !== user.photoURL);
 
   return (
-    <header className="border-b border-white/[0.07] bg-[#090A0C]">
+    <header className="pt-safe border-b border-white/[0.07] bg-[#090A0C]">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-16 lg:px-8">
         <div className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap select-none">
           <TrendingUp
