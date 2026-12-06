@@ -1,10 +1,9 @@
-const CACHE_NAME = 'workout-up-v1';
+const CACHE_NAME = 'workout-up-v2';
 
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
