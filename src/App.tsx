@@ -17,7 +17,9 @@ import { TemplateEditorModal } from './components/TemplateEditorModal';
 import { EditWorkoutModal } from './components/EditWorkoutModal';
 import { ConfirmModal } from './components/ConfirmModal';
 import { AccountModal } from './components/AccountModal';
+import { InstallAppBanner } from './components/InstallAppBanner';
 import { Toast } from './components/Toast';
+import { usePwaInstall } from './hooks/usePwaInstall';
 import type {
   ActiveTab,
   ConfirmDialogState,
@@ -91,6 +93,7 @@ function mapGoogleAuthError(error: unknown): string | null {
 
 export default function App() {
   const initialData = useMemo(() => loadStoredData(), []);
+  const pwaInstall = usePwaInstall();
 
   // Auth & cloud sync state
   const [user, setUser] = useState<User | null>(null);
@@ -806,6 +809,17 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-5xl px-4 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+        {pwaInstall.showBanner && (
+          <InstallAppBanner
+            canPromptInstall={pwaInstall.canPromptInstall}
+            isIosSafari={pwaInstall.isIosSafari}
+            onInstall={() => {
+              void pwaInstall.promptInstall();
+            }}
+            onDismiss={pwaInstall.dismissBanner}
+          />
+        )}
+
         {activeTab === 'workout' && (
           <WorkoutView
             workoutName={workoutName}
@@ -861,6 +875,12 @@ export default function App() {
         authError={authError}
         workoutsCount={workouts.length}
         templatesCount={templates.length}
+        canShowInstallUi={pwaInstall.canShowInstallUi}
+        canPromptInstall={pwaInstall.canPromptInstall}
+        isIosSafari={pwaInstall.isIosSafari}
+        onInstallApp={() => {
+          void pwaInstall.promptInstall();
+        }}
         onClose={() => setAccountModalOpen(false)}
         onSignInGoogle={() => void handleSignInGoogle()}
         onSignOut={() => void handleSignOut()}
