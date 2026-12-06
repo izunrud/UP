@@ -18,6 +18,7 @@ import {
 interface WorkoutViewProps {
   workoutName: string;
   sets: WorkoutSet[];
+  keyboardOpen?: boolean;
   onWorkoutNameChange: (name: string) => void;
   onOpenTemplates: () => void;
   onOpenAddModal: () => void;
@@ -40,6 +41,7 @@ interface DraftSetValue {
 export function WorkoutView({
   workoutName,
   sets,
+  keyboardOpen = false,
   onWorkoutNameChange,
   onOpenTemplates,
   onOpenAddModal,
@@ -384,19 +386,19 @@ export function WorkoutView({
         </div>
       )}
 
-      {/* Mobile contextual bottom bar (visible when workout name >= 2 chars) */}
-      {hasName && (
+      {/* Mobile contextual bottom bar (visible when workout name >= 2 chars and keyboard closed) */}
+      {hasName && !keyboardOpen && (
         <div
-          className="fixed inset-x-0 bottom-[60px] z-30 border-t border-white/[0.08] bg-[#0D0F12]/95 px-4 py-2.5 backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 z-30 border-t border-white/[0.08] bg-[#0D0F12]/95 px-4 py-2 backdrop-blur-xl lg:hidden"
           style={{
-            marginBottom: 'env(safe-area-inset-bottom, 0px)',
+            bottom: 'var(--bottom-nav-height)',
           }}
         >
-          <div className="mx-auto flex max-w-lg items-center gap-3">
+          <div className="mx-auto flex max-w-lg items-center gap-2.5">
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#1A1D22] px-3 text-sm font-semibold text-[#F4F5F7] whitespace-nowrap transition-all duration-150 active:scale-[0.98] active:bg-[#22262D]"
+              className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#1A1D22] px-3 text-sm font-semibold text-[#F4F5F7] whitespace-nowrap transition-all duration-150 active:scale-[0.98] active:bg-[#22262D]"
             >
               <Plus className="h-4 w-4 text-[#10E881]" strokeWidth={2.5} />
               <span>Упражнение</span>
@@ -405,7 +407,7 @@ export function WorkoutView({
               type="button"
               onClick={onSaveWorkout}
               disabled={!canSave}
-              className="flex h-11 flex-1 items-center justify-center rounded-xl bg-[#10E881] px-3 text-sm font-bold text-[#07120C] whitespace-nowrap transition-all duration-150 active:scale-[0.98] active:bg-[#0CCF72] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-10 flex-1 items-center justify-center rounded-xl bg-[#10E881] px-3 text-sm font-bold text-[#07120C] whitespace-nowrap transition-all duration-150 active:scale-[0.98] active:bg-[#0CCF72] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>Завершить</span>
             </button>

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 interface ModalShellProps {
   open: boolean;
@@ -19,6 +19,11 @@ export function ModalShell({
   maxWidthClass = 'max-w-md',
   zIndexClass = 'z-50',
 }: ModalShellProps) {
+  const [viewportState, setViewportState] = useState<{
+    height: number | null;
+    keyboardOpen: boolean;
+  }>({ height: null, keyboardOpen: false });
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -31,7 +36,35 @@ export function ModalShell({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open, onClose]);
 
+  useEffect(() => {
+    if (!open) return;
+    const updateViewport = () => {
+      const vv = window.visualViewport;
+      if (!vv) {
+        setViewportState({ height: null, keyboardOpen: false });
+        return;
+      }
+      const keyboardOpen = vv.height < window.innerHeight * 0.78;
+      setViewportState({
+        height: Math.round(vv.height),
+        keyboardOpen,
+      });
+    };
+    updateViewport();
+    window.visualViewport?.addEventListener('resize', updateViewport);
+    return () => {
+      window.visualViewport?.removeEventListener('resize', updateViewport);
+    };
+  }, [open]);
+
   if (!open) return null;
+
+  const sheetMaxHeight = viewportState.height
+    ? `${Math.max(280, Math.round(viewportState.height * 0.9))}px`
+    : '88dvh';
+  const bottomPadClass = viewportState.keyboardOpen
+    ? 'pb-3'
+    : 'pb-safe-modal sm:pb-5';
 
   return (
     <div
@@ -47,7 +80,8 @@ export function ModalShell({
       />
 
       <div
-        className={`animate-modal-sheet relative z-10 flex max-h-[92dvh] w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl border border-white/[0.1] bg-[#16191E] shadow-2xl sm:rounded-2xl`}
+        style={{ maxHeight: sheetMaxHeight }}
+        className={`animate-modal-sheet relative z-10 flex w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl border border-white/[0.1] bg-[#16191E] shadow-2xl sm:rounded-2xl`}
       >
         {/* Mobile drag handle indicator */}
         <div
@@ -65,14 +99,16 @@ export function ModalShell({
 
         <div
           className={`min-h-0 flex-1 overflow-y-auto px-5 ${
-            footer ? 'pb-5' : 'pb-safe-modal sm:pb-6'
+            footer ? 'pb-5' : `${bottomPadClass} sm:pb-6`
           }`}
         >
           {children}
         </div>
 
         {footer && (
-          <div className="pb-safe-modal shrink-0 border-t border-white/[0.07] bg-[#16191E] px-5 pt-4 sm:pb-5">
+          <div
+            className={`${bottomPadClass} shrink-0 border-t border-white/[0.07] bg-[#16191E] px-5 pt-3.5`}
+          >
             {footer}
           </div>
         )}
