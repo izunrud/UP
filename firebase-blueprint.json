@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata that anchors private workout and template subcollections.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google profile.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar URL from Google profile.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "A completed workout session belonging strictly to a single user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workoutId": {
+          "type": "number",
+          "description": "Client numeric workout identifier matching the document ID."
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp of the workout session.",
+          "minLength": 10,
+          "maxLength": 40,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Workout session title.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sets": {
+          "type": "array",
+          "description": "Bounded list (max 150) of workout sets containing id, ex, w, r."
+        },
+        "vol": {
+          "type": "number",
+          "description": "Total workout tonnage in kilograms (0 to 10000000)."
+        },
+        "max": {
+          "type": "number",
+          "description": "Heaviest weight lifted in kilograms (0 to 10000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when document was last updated."
+        }
+      },
+      "required": ["uid", "workoutId", "date", "name", "sets", "vol", "max", "createdAt", "updatedAt"]
+    },
+    "WorkoutTemplate": {
+      "title": "WorkoutTemplate",
+      "description": "A reusable workout template belonging strictly to a single user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Template identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Template display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAtIso": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional client ISO-8601 creation timestamp.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list (max 50) of template exercises with sets."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when document was last updated."
+        }
+      },
+      "required": ["uid", "templateId", "name", "exercises", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user anchor document scoped strictly to request.auth.uid."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/Workout" },
+      "description": "Private completed workout history documents owned by userId."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/WorkoutTemplate" },
+      "description": "Private reusable workout templates owned by userId."
+    }
+  }
+}

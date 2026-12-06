@@ -1,0 +1,6 @@
+{
+  "name": "WORKOUT UP",
+  "description": "Дневник силовых тренировок: учёт подходов, шаблоны, история и статистика тоннажа.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

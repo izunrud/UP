@@ -1,0 +1,533 @@
+import type {
+  ChartBarDatum,
+  ExerciseBreakdownItem,
+  ExerciseGroup,
+  PeriodStats,
+  PeriodType,
+  StoredWorkoutData,
+  TemplateExercise,
+  Workout,
+  WorkoutSet,
+  WorkoutTemplate,
+  WeekFolder,
+} from '../types/workout';
+
+export const STORAGE_KEY = 'wd_v2';
+
+export function generateId(): string {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+export function formatTonnage(kg: number): string {
+  if (!kg || kg < 0) return '0 кг';
+  if (kg >= 1000) {
+    const tons = kg / 1000;
+    const formatted = Number.isInteger(tons)
+      ? tons.toString()
+      : tons.toFixed(1).replace('.', ',');
+    return `${formatted} т`;
+  }
+  return `${Math.round(kg)} кг`;
+}
+
+export function formatWeight(w: number): string {
+  return Number.isInteger(w) ? String(w) : String(w).replace('.', ',');
+}
+
+export function getWeekStart(date: Date): Date {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = (day === 0 ? -6 : 1) - day;
+  d.setDate(d.getDate() + diff);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+export function getWeekNumber(date: Date): number {
+  const d = new Date(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+  );
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+}
+
+export function getWeekKey(date: Date): string {
+  const start = getWeekStart(date);
+  return `${start.getFullYear()}-W${String(getWeekNumber(start)).padStart(2, '0')}`;
+}
+
+export function getMonthKey(date: Date): string {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+export function formatDateRange(start: Date, end: Date): string {
+  const fmt = (dt: Date) =>
+    dt.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
+  return `${fmt(start)} – ${fmt(end)}`;
+}
+
+export function formatMonthLabel(date: Date): string {
+  const raw = date
+    .toLocaleDateString('ru-RU', {
+      month: 'long',
+      year: 'numeric',
+    })
+    .replace(/\s*г\.?$/i, '');
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+export function formatTodayLabel(date: Date = new Date()): string {
+  const raw = date.toLocaleDateString('ru-RU', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+export function calcWorkoutMetrics(sets: WorkoutSet[]): {
+  vol: number;
+  max: number;
+} {
+  let vol = 0;
+  let max = 0;
+  for (const s of sets) {
+    vol += s.w * s.r;
+    if (s.w > max) max = s.w;
+  }
+  return { vol, max };
+}
+
+export function groupSetsByExercise(sets: WorkoutSet[]): ExerciseGroup[] {
+  const map = new Map<string, ExerciseGroup>();
+  for (const s of sets) {
+    let group = map.get(s.ex);
+    if (!group) {
+      group = { name: s.ex, sets: [], tonnage: 0 };
+      map.set(s.ex, group);
+    }
+    group.sets.push(s);
+    group.tonnage += s.w * s.r;
+  }
+  return Array.from(map.values());
+}
+
+export interface SetValidationResult {
+  valid: boolean;
+  exError: boolean;
+  wError: boolean;
+  rError: boolean;
+  messages: string[];
+}
+
+export function validateSetInput(
+  ex: string,
+  w: number,
+  r: number
+): SetValidationResult {
+  const messages: string[] = [];
+  const trimmed = ex.trim();
+  const exError = trimmed.length < 2;
+  const wError = Number.isNaN(w) || w <= 0 || w > 500;
+  const rError = Number.isNaN(r) || r <= 0 || r > 100;
+
+  if (exError) messages.push('Укажите упражнение (от 2 символов)');
+  if (wError) messages.push('Вес от 0,5 до 500 кг');
+  if (rError) messages.push('Повторы от 1 до 100');
+
+  return {
+    valid: messages.length === 0,
+    exError,
+    wError,
+    rError,
+    messages,
+  };
+}
+
+export function getUniqueExercises(
+  workouts: Workout[],
+  templates: WorkoutTemplate[]
+): string[] {
+  const set = new Set<string>();
+  for (const w of workouts) {
+    for (const s of w.sets) {
+      if (s.ex && s.ex.trim()) {
+        set.add(s.ex.trim().toUpperCase());
+      }
+    }
+  }
+  for (const t of templates) {
+    if (t.exercises) {
+      for (const e of t.exercises) {
+        if (e.ex && e.ex.trim()) {
+          set.add(e.ex.trim().toUpperCase());
+        }
+      }
+    }
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b, 'ru'));
+}
+
+export function filterExerciseSuggestions(
+  query: string,
+  allExercises: string[]
+): string[] {
+  const q = query.trim().toUpperCase();
+  if (q.length < 2) return [];
+  return allExercises
+    .filter((ex) => ex.includes(q))
+    .sort((a, b) => {
+      const aStarts = a.startsWith(q) ? 0 : 1;
+      const bStarts = b.startsWith(q) ? 0 : 1;
+      return aStarts - bStarts || a.length - b.length;
+    })
+    .slice(0, 8);
+}
+
+export function buildTemplateFromWorkout(
+  workout: Workout,
+  existingTemplates: WorkoutTemplate[]
+): WorkoutTemplate {
+  const groups = groupSetsByExercise(workout.sets);
+  const exercises: TemplateExercise[] = groups.map((g) => ({
+    ex: g.name,
+    sets: g.sets.map((s) => ({ w: s.w, r: s.r })),
+  }));
+  let name = workout.name.trim().toUpperCase() || 'ТРЕНИРОВКА';
+  if (existingTemplates.some((t) => t.name === name)) {
+    name = `${name} (КОПИЯ)`;
+  }
+  return {
+    id: generateId(),
+    name,
+    createdAt: new Date().toISOString(),
+    exercises,
+  };
+}
+
+export function groupWorkoutsByMonthWeeks(
+  workouts: Workout[],
+  monthDate: Date
+): WeekFolder[] {
+  const monthKey = getMonthKey(monthDate);
+  const monthWorkouts = workouts.filter(
+    (w) => getMonthKey(new Date(w.date)) === monthKey
+  );
+  if (monthWorkouts.length === 0) return [];
+
+  const weeksMap = new Map<string, { start: Date; workouts: Workout[] }>();
+  for (const w of monthWorkouts) {
+    const d = new Date(w.date);
+    const key = getWeekKey(d);
+    let entry = weeksMap.get(key);
+    if (!entry) {
+      entry = { start: getWeekStart(d), workouts: [] };
+      weeksMap.set(key, entry);
+    }
+    entry.workouts.push(w);
+  }
+
+  return Array.from(weeksMap.entries())
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([weekKey, entry]) => {
+      const end = new Date(entry.start);
+      end.setDate(end.getDate() + 6);
+      const sorted = [...entry.workouts].sort(
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
+      return {
+        weekKey,
+        start: entry.start,
+        end,
+        label: formatDateRange(entry.start, end),
+        workouts: sorted,
+      };
+    });
+}
+
+export const YEAR_WINDOW_SIZE = 5;
+
+export function shiftPeriodDate(
+  date: Date,
+  period: PeriodType,
+  offset: number
+): Date {
+  const next = new Date(date);
+  if (period === 'week') {
+    next.setDate(next.getDate() + offset * 7);
+  } else if (period === 'month') {
+    next.setFullYear(next.getFullYear() + offset);
+  } else {
+    next.setFullYear(next.getFullYear() + offset * YEAR_WINDOW_SIZE);
+  }
+  return next;
+}
+
+export function calculatePeriodStats(
+  workouts: Workout[],
+  period: PeriodType,
+  viewDate: Date
+): PeriodStats {
+  const view = new Date(viewDate);
+  const bars: ChartBarDatum[] = [];
+  let periodLabel = '';
+  let periodStart: Date;
+  let periodEnd: Date;
+
+  if (period === 'week') {
+    const start = getWeekStart(view);
+    const endExclusive = new Date(start);
+    endExclusive.setDate(start.getDate() + 7);
+    periodStart = new Date(start);
+    periodEnd = new Date(endExclusive.getTime() - 1);
+
+    const dayValues = [0, 0, 0, 0, 0, 0, 0];
+    for (const w of workouts) {
+      const d = new Date(w.date);
+      if (d >= start && d < endExclusive) {
+        dayValues[(d.getDay() + 6) % 7] += w.vol || 0;
+      }
+    }
+
+    const labels = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    const maxVal = Math.max(1, ...dayValues);
+
+    for (let i = 0; i < 7; i++) {
+      const day = new Date(start);
+      day.setDate(start.getDate() + i);
+      const filterStart = new Date(day);
+      filterStart.setHours(0, 0, 0, 0);
+      const filterEnd = new Date(day);
+      filterEnd.setHours(23, 59, 59, 999);
+
+      const v = dayValues[i];
+      bars.push({
+        label: labels[i],
+        value: v,
+        heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
+        dateIso: day.toISOString(),
+        tooltipDate: day.toLocaleDateString('ru-RU', {
+          day: '2-digit',
+          month: 'short',
+        }),
+        filterStart,
+        filterEnd,
+      });
+    }
+
+    periodLabel = formatDateRange(periodStart, periodEnd);
+  } else if (period === 'month') {
+    const year = view.getFullYear();
+    periodStart = new Date(year, 0, 1, 0, 0, 0, 0);
+    periodEnd = new Date(year, 11, 31, 23, 59, 59, 999);
+
+    const monthValues = new Array<number>(12).fill(0);
+    for (const w of workouts) {
+      const d = new Date(w.date);
+      if (d.getFullYear() === year) {
+        monthValues[d.getMonth()] += w.vol || 0;
+      }
+    }
+
+    const labels = [
+      'Янв',
+      'Фев',
+      'Мар',
+      'Апр',
+      'Май',
+      'Июн',
+      'Июл',
+      'Авг',
+      'Сен',
+      'Окт',
+      'Ноя',
+      'Дек',
+    ];
+    const maxVal = Math.max(1, ...monthValues);
+
+    for (let m = 0; m < 12; m++) {
+      const filterStart = new Date(year, m, 1, 0, 0, 0, 0);
+      const filterEnd = new Date(year, m + 1, 0, 23, 59, 59, 999);
+      const v = monthValues[m];
+      bars.push({
+        label: labels[m],
+        value: v,
+        heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
+        dateIso: filterStart.toISOString(),
+        tooltipDate: `${labels[m]} ${year}`,
+        filterStart,
+        filterEnd,
+      });
+    }
+
+    periodLabel = String(year);
+  } else {
+    const endYear = view.getFullYear();
+    const startYear = endYear - (YEAR_WINDOW_SIZE - 1);
+    periodStart = new Date(startYear, 0, 1, 0, 0, 0, 0);
+    periodEnd = new Date(endYear, 11, 31, 23, 59, 59, 999);
+
+    const yearValues = new Array<number>(YEAR_WINDOW_SIZE).fill(0);
+    for (const w of workouts) {
+      const y = new Date(w.date).getFullYear();
+      if (y >= startYear && y <= endYear) {
+        yearValues[y - startYear] += w.vol || 0;
+      }
+    }
+
+    const maxVal = Math.max(1, ...yearValues);
+
+    for (let i = 0; i < YEAR_WINDOW_SIZE; i++) {
+      const y = startYear + i;
+      const filterStart = new Date(y, 0, 1, 0, 0, 0, 0);
+      const filterEnd = new Date(y, 11, 31, 23, 59, 59, 999);
+      const v = yearValues[i];
+      bars.push({
+        label: String(y),
+        value: v,
+        heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
+        dateIso: filterStart.toISOString(),
+        tooltipDate: String(y),
+        filterStart,
+        filterEnd,
+      });
+    }
+
+    periodLabel = `${startYear} – ${endYear}`;
+  }
+
+  const total = bars.reduce((sum, b) => sum + b.value, 0);
+  return { bars, total, periodLabel, periodStart, periodEnd };
+}
+
+export function calculateExerciseBreakdown(
+  workouts: Workout[],
+  start: Date,
+  end: Date
+): ExerciseBreakdownItem[] {
+  const tonnageMap = new Map<string, number>();
+  for (const w of workouts) {
+    const d = new Date(w.date);
+    if (d >= start && d <= end) {
+      for (const s of w.sets) {
+        tonnageMap.set(s.ex, (tonnageMap.get(s.ex) || 0) + s.w * s.r);
+      }
+    }
+  }
+
+  if (tonnageMap.size === 0) return [];
+
+  const sorted = Array.from(tonnageMap.entries()).sort((a, b) => b[1] - a[1]);
+  const maxTonnage = sorted[0][1] || 1;
+
+  return sorted.map(([name, tonnage]) => ({
+    name,
+    tonnage,
+    percent: (tonnage / maxTonnage) * 100,
+  }));
+}
+
+export function parseStoredData(raw: string | null): StoredWorkoutData {
+  if (!raw) return { workouts: [], templates: [] };
+  try {
+    const parsed = JSON.parse(raw);
+    const workouts: Workout[] = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed?.workouts)
+        ? parsed.workouts
+        : [];
+    const templates: WorkoutTemplate[] = Array.isArray(parsed?.templates)
+      ? parsed.templates
+      : [];
+
+    for (const w of workouts) {
+      if (Array.isArray(w.sets)) {
+        for (const s of w.sets) {
+          if (!s.id) s.id = generateId();
+        }
+      } else {
+        w.sets = [];
+      }
+    }
+    return { workouts, templates };
+  } catch {
+    return { workouts: [], templates: [] };
+  }
+}
+
+export function loadStoredData(): StoredWorkoutData {
+  try {
+    return parseStoredData(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return { workouts: [], templates: [] };
+  }
+}
+
+export function saveStoredData(data: StoredWorkoutData): boolean {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function pluralizeWorkouts(count: number): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${count} тренировка`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return `${count} тренировки`;
+  }
+  return `${count} тренировок`;
+}
+
+export function pluralizeSets(count: number): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${count} подход`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return `${count} подхода`;
+  }
+  return `${count} подходов`;
+}
+
+export function moveArrayItem<T>(
+  items: T[],
+  fromIndex: number,
+  toIndex: number
+): T[] {
+  if (
+    fromIndex < 0 ||
+    toIndex < 0 ||
+    fromIndex >= items.length ||
+    toIndex >= items.length ||
+    fromIndex === toIndex
+  ) {
+    return items;
+  }
+  const copy = [...items];
+  const [moved] = copy.splice(fromIndex, 1);
+  copy.splice(toIndex, 0, moved);
+  return copy;
+}
+
+export function formatTemplateExerciseSummary(
+  sets: { w: number; r: number }[]
+): string {
+  if (sets.length === 0) return 'Нет подходов';
+  const weights = sets.map((s) => s.w).filter((w) => w > 0);
+  const setsLabel = pluralizeSets(sets.length);
+  if (weights.length === 0) return setsLabel;
+  const minW = Math.min(...weights);
+  const maxW = Math.max(...weights);
+  const weightText =
+    minW === maxW
+      ? `${formatWeight(minW)} кг`
+      : `${formatWeight(minW)}–${formatWeight(maxW)} кг`;
+  return `${setsLabel} · ${weightText}`;
+}

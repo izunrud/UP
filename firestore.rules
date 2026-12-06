@@ -1,0 +1,287 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net (must be first)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap)
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.photoURL is string
+        && data.photoURL.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkoutSetMap(s) {
+      return s is map
+        && s.keys().hasAll(['id', 'ex', 'w', 'r'])
+        && s.keys().hasOnly(['id', 'ex', 'w', 'r'])
+        && s.id is string
+        && s.id.size() >= 1
+        && s.id.size() <= 64
+        && s.ex is string
+        && s.ex.size() >= 1
+        && s.ex.size() <= 100
+        && s.w is number
+        && s.w >= 0
+        && s.w <= 10000
+        && s.r is number
+        && s.r >= 1
+        && s.r <= 1000;
+    }
+
+    function isValidWorkout(data, userId, workoutId) {
+      return data.keys().hasAll(['uid', 'workoutId', 'date', 'name', 'sets', 'vol', 'max', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'workoutId', 'date', 'name', 'sets', 'vol', 'max', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.workoutId is int
+        && data.workoutId > 0
+        && string(data.workoutId) == workoutId
+        && data.date is string
+        && data.date.size() >= 10
+        && data.date.size() <= 40
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$')
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 100
+        && data.sets is list
+        && data.sets.size() <= 150
+        && (data.sets.size() == 0 || isValidWorkoutSetMap(data.sets[0]))
+        && data.vol is number
+        && data.vol >= 0
+        && data.vol <= 10000000
+        && data.max is number
+        && data.max >= 0
+        && data.max <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTemplateSetMap(s) {
+      return s is map
+        && s.keys().hasAll(['w', 'r'])
+        && s.keys().hasOnly(['w', 'r'])
+        && s.w is number
+        && s.w >= 0
+        && s.w <= 10000
+        && s.r is number
+        && s.r >= 1
+        && s.r <= 1000;
+    }
+
+    function isValidTemplateExerciseMap(ex) {
+      return ex is map
+        && ex.keys().hasAll(['ex', 'sets'])
+        && ex.keys().hasOnly(['ex', 'sets'])
+        && ex.ex is string
+        && ex.ex.size() >= 1
+        && ex.ex.size() <= 100
+        && ex.sets is list
+        && ex.sets.size() <= 30
+        && (ex.sets.size() == 0 || isValidTemplateSetMap(ex.sets[0]));
+    }
+
+    function isValidTemplate(data, userId, templateId) {
+      return data.keys().hasAll(['uid', 'templateId', 'name', 'exercises', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'templateId', 'name', 'createdAtIso', 'exercises', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.templateId is string
+        && isValidId(data.templateId)
+        && data.templateId == templateId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 100
+        && (!('createdAtIso' in data) || (data.createdAtIso is string && data.createdAtIso.size() <= 40))
+        && data.exercises is list
+        && data.exercises.size() <= 50
+        && (data.exercises.size() == 0 || isValidTemplateExerciseMap(data.exercises[0]))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // /users/{userId} — Private User Anchor Document
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow list: if false;
+
+      allow get: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId);
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Sync Google profile metadata
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      // -----------------------------------------------------------------------
+      // /users/{userId}/workouts/{workoutId} — Private Workout History
+      // -----------------------------------------------------------------------
+      match /workouts/{workoutId} {
+        allow get: if isVerified()
+          && isValidId(userId)
+          && isValidId(workoutId)
+          && isOwner(userId)
+          && existing().uid == request.auth.uid
+          && hasParentUser(userId);
+
+        allow list: if isVerified()
+          && isOwner(userId)
+          && resource.data.uid == request.auth.uid
+          && hasParentUser(userId);
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(workoutId)
+          && isOwner(userId)
+          && isValidWorkout(incoming(), userId, workoutId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(workoutId)
+          && isOwner(userId)
+          && isValidWorkout(incoming(), userId, workoutId)
+          && existing().uid == request.auth.uid
+          && incoming().uid == existing().uid
+          && incoming().workoutId == existing().workoutId
+          && incoming().date == existing().date
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Edit workout name and/or sets and recalculated metrics
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'sets', 'vol', 'max', 'updatedAt'])
+          )
+          && hasParentUser(userId);
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(workoutId)
+          && isOwner(userId)
+          && existing().uid == request.auth.uid
+          && hasParentUser(userId);
+      }
+
+      // -----------------------------------------------------------------------
+      // /users/{userId}/templates/{templateId} — Private Workout Templates
+      // -----------------------------------------------------------------------
+      match /templates/{templateId} {
+        allow get: if isVerified()
+          && isValidId(userId)
+          && isValidId(templateId)
+          && isOwner(userId)
+          && existing().uid == request.auth.uid
+          && hasParentUser(userId);
+
+        allow list: if isVerified()
+          && isOwner(userId)
+          && resource.data.uid == request.auth.uid
+          && hasParentUser(userId);
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(templateId)
+          && isOwner(userId)
+          && isValidTemplate(incoming(), userId, templateId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentUser(userId);
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(templateId)
+          && isOwner(userId)
+          && isValidTemplate(incoming(), userId, templateId)
+          && existing().uid == request.auth.uid
+          && incoming().uid == existing().uid
+          && incoming().templateId == existing().templateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Update template name and exercises
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'exercises', 'createdAtIso', 'updatedAt'])
+          )
+          && hasParentUser(userId);
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(templateId)
+          && isOwner(userId)
+          && existing().uid == request.auth.uid
+          && hasParentUser(userId);
+      }
+    }
+  }
+}
