@@ -2,6 +2,7 @@ import type {
   ChartBarDatum,
   ExerciseBreakdownItem,
   ExerciseGroup,
+  ExerciseRecordItem,
   PeriodStats,
   PeriodType,
   StoredWorkoutData,
@@ -404,31 +405,112 @@ export function calculatePeriodStats(
   return { bars, total, periodLabel, periodStart, periodEnd };
 }
 
+export function formatShortDate(dateIso: string): string {
+  const dt = new Date(dateIso);
+  if (Number.isNaN(dt.getTime())) return '';
+  return dt
+    .toLocaleDateString('ru-RU', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    })
+    .replace(/\s*г\.?$/i, '');
+}
+
 export function calculateExerciseBreakdown(
   workouts: Workout[],
   start: Date,
   end: Date
 ): ExerciseBreakdownItem[] {
-  const tonnageMap = new Map<string, number>();
+  const map = new Map<
+    string,
+    { tonnage: number; maxWeight: number; maxWeightReps: number }
+  >();
+
   for (const w of workouts) {
     const d = new Date(w.date);
     if (d >= start && d <= end) {
       for (const s of w.sets) {
-        tonnageMap.set(s.ex, (tonnageMap.get(s.ex) || 0) + s.w * s.r);
+        const name = s.ex?.trim().toUpperCase();
+        if (!name || s.w <= 0 || s.r <= 0) continue;
+        let entry = map.get(name);
+        if (!entry) {
+          entry = { tonnage: 0, maxWeight: 0, maxWeightReps: 0 };
+          map.set(name, entry);
+        }
+        entry.tonnage += s.w * s.r;
+        if (
+          s.w > entry.maxWeight ||
+          (s.w === entry.maxWeight && s.r > entry.maxWeightReps)
+        ) {
+          entry.maxWeight = s.w;
+          entry.maxWeightReps = s.r;
+        }
       }
     }
   }
 
-  if (tonnageMap.size === 0) return [];
+  if (map.size === 0) return [];
 
-  const sorted = Array.from(tonnageMap.entries()).sort((a, b) => b[1] - a[1]);
-  const maxTonnage = sorted[0][1] || 1;
+  const sorted = Array.from(map.entries()).sort(
+    (a, b) => b[1].tonnage - a[1].tonnage
+  );
+  const maxTonnage = sorted[0][1].tonnage || 1;
 
-  return sorted.map(([name, tonnage]) => ({
+  return sorted.map(([name, data]) => ({
     name,
-    tonnage,
-    percent: (tonnage / maxTonnage) * 100,
+    tonnage: data.tonnage,
+    percent: (data.tonnage / maxTonnage) * 100,
+    maxWeight: data.maxWeight,
+    maxWeightReps: data.maxWeightReps,
   }));
+}
+
+export function calculateExerciseRecords(
+  workouts: Workout[]
+): ExerciseRecordItem[] {
+  const map = new Map<string, ExerciseRecordItem>();
+
+  for (const w of workouts) {
+    const workoutTime = new Date(w.date).getTime();
+    for (const s of w.sets) {
+      const name = s.ex?.trim().toUpperCase();
+      if (!name || s.w <= 0 || s.r <= 0) continue;
+
+      const existing = map.get(name);
+      if (!existing) {
+        map.set(name, {
+          name,
+          maxWeight: s.w,
+          maxWeightReps: s.r,
+          achievedAt: w.date,
+        });
+        continue;
+      }
+
+      if (
+        s.w > existing.maxWeight ||
+        (s.w === existing.maxWeight && s.r > existing.maxWeightReps)
+      ) {
+        existing.maxWeight = s.w;
+        existing.maxWeightReps = s.r;
+        existing.achievedAt = w.date;
+      } else if (
+        s.w === existing.maxWeight &&
+        s.r === existing.maxWeightReps &&
+        workoutTime > new Date(existing.achievedAt).getTime()
+      ) {
+        existing.achievedAt = w.date;
+      }
+    }
+  }
+
+  return Array.from(map.values()).sort(
+    (a, b) =>
+      b.maxWeight - a.maxWeight ||
+      b.maxWeightReps - a.maxWeightReps ||
+      a.name.localeCompare(b.name, 'ru')
+  );
 }
 
 export function parseStoredData(raw: string | null): StoredWorkoutData {

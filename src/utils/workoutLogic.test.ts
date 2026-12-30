@@ -4,6 +4,7 @@ import {
   buildTemplateFromWorkout,
   calcWorkoutMetrics,
   calculateExerciseBreakdown,
+  calculateExerciseRecords,
   calculatePeriodStats,
   filterExerciseSuggestions,
   formatTemplateExerciseSummary,
@@ -253,4 +254,64 @@ test('template editor helpers pluralize sets, format summary, and reorder items 
   assert.deepEqual(moveArrayItem(['A', 'B', 'C'], 2, 0), ['C', 'A', 'B']);
   assert.deepEqual(moveArrayItem(['A', 'B', 'C'], 0, 1), ['B', 'A', 'C']);
   assert.deepEqual(moveArrayItem(['A', 'B'], 0, -1), ['A', 'B']);
+});
+
+test('calculateExerciseRecords and breakdown track max weight and max reps at that exact weight', () => {
+  const workouts: Workout[] = [
+    {
+      id: 1,
+      date: '2026-11-01T10:00:00.000Z',
+      name: 'ГРУДЬ',
+      vol: 1460,
+      max: 100,
+      sets: [
+        { id: '1', ex: 'Жим лежа', w: 80, r: 12 },
+        { id: '2', ex: 'ЖИМ ЛЕЖА', w: 100, r: 5 },
+      ],
+    },
+    {
+      id: 2,
+      date: '2026-12-10T10:00:00.000Z',
+      name: 'ГРУДЬ 2',
+      vol: 1400,
+      max: 100,
+      sets: [
+        { id: '3', ex: 'ЖИМ ЛЕЖА', w: 100, r: 8 },
+        { id: '4', ex: 'ЖИМ ЛЕЖА', w: 100, r: 6 },
+      ],
+    },
+    {
+      id: 3,
+      date: '2026-12-15T10:00:00.000Z',
+      name: 'НОГИ',
+      vol: 1250,
+      max: 125,
+      sets: [
+        { id: '5', ex: 'ПРИСЕД', w: 125, r: 5 },
+        { id: '6', ex: 'ПРИСЕД', w: 125, r: 5 },
+      ],
+    },
+  ];
+
+  const records = calculateExerciseRecords(workouts);
+  assert.equal(records.length, 2);
+  assert.equal(records[0].name, 'ПРИСЕД');
+  assert.equal(records[0].maxWeight, 125);
+  assert.equal(records[0].maxWeightReps, 5);
+  assert.equal(records[0].achievedAt, '2026-12-15T10:00:00.000Z');
+
+  assert.equal(records[1].name, 'ЖИМ ЛЕЖА');
+  assert.equal(records[1].maxWeight, 100);
+  assert.equal(records[1].maxWeightReps, 8); // max reps at 100 kg, not 12 at 80 kg
+  assert.equal(records[1].achievedAt, '2026-12-10T10:00:00.000Z');
+
+  const decBreakdown = calculateExerciseBreakdown(
+    workouts,
+    new Date('2026-12-01T00:00:00.000Z'),
+    new Date('2026-12-31T23:59:59.999Z')
+  );
+  const bench = decBreakdown.find((i) => i.name === 'ЖИМ ЛЕЖА');
+  assert.ok(bench);
+  assert.equal(bench.maxWeight, 100);
+  assert.equal(bench.maxWeightReps, 8);
 });
