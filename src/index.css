@@ -83,7 +83,7 @@
 }
 
 .pb-safe-modal {
-  padding-bottom: max(0.875rem, var(--safe-bottom-compact));
+  padding-bottom: max(0.875rem, calc(var(--safe-bottom-compact) + 8px));
 }
 
 @keyframes modalFadeIn {
