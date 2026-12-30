@@ -361,7 +361,7 @@ export function TemplateEditorModal({
                 aria-label="Добавить упражнение в шаблон"
                 className={`h-9 shrink-0 rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95 ${
                   newExName.trim().length >= 2
-                    ? 'bg-[#10E881]/18 text-[#10E881] hover:bg-[#10E881]/28'
+                    ? 'bg-[#10E881] font-bold text-[#07120C] hover:bg-[#0CCF72]'
                     : 'bg-white/[0.06] text-[#9BA1AE] hover:bg-white/[0.1] hover:text-[#F4F5F7]'
                 }`}
               >
@@ -479,7 +479,7 @@ export function TemplateEditorModal({
                               }}
                               aria-label="Новое название упражнения"
                               autoFocus
-                              className="h-10 min-w-0 flex-1 rounded-xl border border-[#10E881]/50 bg-[#181B20] px-3 text-xs font-semibold text-[#F4F5F7] uppercase focus:border-[#10E881] focus:outline-none"
+                              className="h-10 min-w-0 flex-1 rounded-xl border border-white/[0.14] bg-[#181B20] px-3 text-xs font-semibold text-[#F4F5F7] uppercase focus:border-[#10E881] focus:outline-none"
                             />
                             <button
                               type="button"
@@ -602,7 +602,7 @@ export function TemplateEditorModal({
                         <button
                           type="button"
                           onClick={() => handleAddSet(ex.uid)}
-                          className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.12] text-xs font-semibold text-[#9BA1AE] transition-colors hover:border-[#10E881]/60 hover:text-[#10E881] active:scale-[0.99]"
+                          className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.12] text-xs font-semibold text-[#9BA1AE] transition-colors hover:border-white/[0.24] hover:bg-white/[0.04] hover:text-[#F4F5F7] active:scale-[0.99]"
                         >
                           <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
                           <span>Добавить подход</span>

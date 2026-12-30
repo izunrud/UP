@@ -47,7 +47,7 @@ export function TemplatesModal({
           <button
             type="button"
             onClick={onCreateNew}
-            className="flex h-12 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#10E881]/30 bg-[#10E881]/[0.12] px-3 text-sm font-semibold whitespace-nowrap text-[#10E881] transition-colors hover:border-[#10E881]/50 hover:bg-[#10E881]/20 active:scale-[0.98]"
+            className="flex h-12 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#10E881] px-3 text-sm font-bold whitespace-nowrap text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
           >
             <Plus className="h-4 w-4 shrink-0" strokeWidth={2.2} />
             <span>Создать с нуля</span>

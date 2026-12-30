@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { User } from 'firebase/auth';
-import { Activity, Dumbbell, List, TrendingUp } from 'lucide-react';
+import { Activity, Dumbbell, List, TrendingUp, User as UserIcon } from 'lucide-react';
 import type { ActiveTab } from '../types/workout';
-import { GoogleLogo } from './AccountModal';
 
 interface HeaderProps {
   activeTab: ActiveTab;
@@ -33,7 +32,6 @@ export function Header({
     'U'
   ).toUpperCase();
 
-  const firstName = user?.displayName?.trim().split(/\s+/)[0] || 'Аккаунт';
   const showPhoto = Boolean(user?.photoURL && failedPhotoUrl !== user.photoURL);
 
   return (
@@ -85,14 +83,15 @@ export function Header({
           {!authReady ? (
             <div
               aria-hidden="true"
-              className="h-9 w-[88px] rounded-xl border border-white/[0.06] bg-[#14161A]"
+              className="h-9 w-9 rounded-full border border-white/[0.08] bg-[#14161A]"
             />
           ) : user ? (
             <button
               type="button"
               onClick={onOpenAccount}
-              aria-label="Аккаунт Google"
-              className="inline-flex h-9 max-w-[148px] items-center gap-2 rounded-xl border border-[#10E881]/30 bg-[#10E881]/[0.08] pr-3 pl-1.5 text-xs font-bold text-[#F4F5F7] transition-colors hover:bg-[#10E881]/[0.14] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
+              aria-label="Профиль"
+              title={user.displayName || user.email || 'Профиль'}
+              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/[0.14] bg-[#1A1D22] text-xs font-extrabold text-[#F4F5F7] transition-colors hover:border-white/[0.26] hover:bg-[#23272F] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
             >
               {showPhoto ? (
                 <img
@@ -100,23 +99,21 @@ export function Header({
                   alt=""
                   referrerPolicy="no-referrer"
                   onError={() => setFailedPhotoUrl(user.photoURL)}
-                  className="h-6 w-6 shrink-0 rounded-full object-cover"
+                  className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#10E881]/20 text-[11px] font-extrabold text-[#10E881]">
-                  {initial}
-                </span>
+                <span>{initial}</span>
               )}
-              <span className="truncate">{firstName}</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={onOpenAccount}
-              className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/[0.12] bg-[#1A1D22] px-3 text-xs font-bold text-[#F4F5F7] whitespace-nowrap transition-colors hover:border-white/[0.2] hover:bg-[#23272F] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
+              aria-label="Профиль и вход"
+              title="Профиль"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-[#1A1D22] text-[#9BA1AE] transition-colors hover:border-white/[0.24] hover:bg-[#23272F] hover:text-[#F4F5F7] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
             >
-              <GoogleLogo className="h-3.5 w-3.5 shrink-0" />
-              <span>Войти</span>
+              <UserIcon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </button>
           )}
         </div>

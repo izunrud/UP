@@ -134,7 +134,7 @@ export function WorkoutView({
           <p className="mb-2.5 text-center font-mono text-xs font-medium tracking-wider text-[#9BA1AE] lg:text-left">
             {todayLabel}
           </p>
-          <div className="relative flex items-center rounded-2xl border border-white/[0.09] bg-[#121417] transition-colors duration-150 focus-within:border-[#10E881]/75">
+          <div className="relative flex items-center rounded-2xl border border-white/[0.09] bg-[#121417] transition-colors duration-150 focus-within:border-[#10E881]">
             <label htmlFor="workout-name-input" className="sr-only">
               Название тренировки
             </label>
@@ -201,7 +201,7 @@ export function WorkoutView({
                 key={group.name}
                 className={`rounded-2xl border bg-[#121417] p-4 transition-colors duration-150 sm:p-5 ${
                   isEditing
-                    ? 'border-[#10E881]/45'
+                    ? 'border-white/[0.18]'
                     : 'border-white/[0.07]'
                 }`}
               >
@@ -356,7 +356,7 @@ export function WorkoutView({
                     <button
                       type="button"
                       onClick={() => onAddSetToExercise(group.name)}
-                      className="mt-2 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.14] text-xs font-semibold text-[#9BA1AE] transition-colors hover:border-[#10E881]/60 hover:bg-[#10E881]/[0.05] hover:text-[#10E881] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-[0.99]"
+                      className="mt-2 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.14] text-xs font-semibold text-[#9BA1AE] transition-colors hover:border-white/[0.24] hover:bg-white/[0.04] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-[0.99]"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
                       <span>Добавить подход</span>

@@ -220,7 +220,7 @@ export function ProgressView({
                           : isZero
                             ? 'bg-white/[0.08] group-hover:bg-white/[0.15]'
                             : hasOtherSelection
-                              ? 'bg-[#10E881]/35 group-hover:bg-[#10E881]/70'
+                              ? 'bg-[#252A33] group-hover:bg-[#353C49]'
                               : 'bg-[#10E881] group-hover:bg-[#34F097]'
                       }`}
                       style={{ height: `${bar.heightPercent}%` }}

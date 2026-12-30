@@ -17,7 +17,7 @@ export function InstallAppBanner({
     <div
       role="region"
       aria-label="Установка приложения"
-      className="mb-4 flex items-center gap-3 rounded-2xl border border-[#10E881]/25 bg-[#121417] px-3.5 py-2.5 shadow-sm"
+      className="mb-4 flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#121417] px-3.5 py-2.5 shadow-sm"
     >
       <img
         src="./icons/icon-192.png"

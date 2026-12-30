@@ -125,7 +125,7 @@ export function AccountModal({
                 className="h-12 w-12 shrink-0 rounded-full border border-white/[0.12] object-cover"
               />
             ) : (
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#10E881]/30 bg-[#10E881]/15 text-base font-extrabold text-[#10E881]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#1A1D22] text-base font-extrabold text-[#F4F5F7]">
                 {initial}
               </div>
             )}
@@ -141,8 +141,8 @@ export function AccountModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 rounded-xl border border-[#10E881]/20 bg-[#10E881]/[0.07] px-3.5 py-2.5 text-xs font-medium text-[#10E881]">
-            <Cloud className="h-4 w-4 shrink-0" strokeWidth={2} />
+          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F1115] px-3.5 py-2.5 text-xs font-medium text-[#C5CAD4]">
+            <Cloud className="h-4 w-4 shrink-0 text-[#10E881]" strokeWidth={2} />
             <span>Тренировки, шаблоны и статистика сохраняются в облаке</span>
           </div>
 
@@ -174,7 +174,7 @@ export function AccountModal({
           </p>
 
           {hasLocalData && (
-            <div className="rounded-xl border border-[#10E881]/25 bg-[#10E881]/[0.07] px-3.5 py-2.5 text-xs leading-relaxed text-[#10E881]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0F1115] px-3.5 py-2.5 text-xs leading-relaxed text-[#C5CAD4]">
               На устройстве уже есть записи (тренировок: {workoutsCount},
               шаблонов: {templatesCount}). После входа они автоматически
               перенесутся в ваш аккаунт.
