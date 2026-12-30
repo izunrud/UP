@@ -81,17 +81,17 @@ export function ModalShell({
 
       <div
         style={{ maxHeight: sheetMaxHeight }}
-        className={`animate-modal-sheet relative z-10 flex w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl border border-white/[0.1] bg-[#16191E] shadow-2xl sm:rounded-2xl`}
+        className={`animate-modal-sheet relative z-10 flex w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl border border-white/[0.08] bg-[#171A20] shadow-2xl sm:rounded-2xl`}
       >
         {/* Mobile drag handle indicator */}
         <div
-          className="flex shrink-0 justify-center pt-3 pb-1 sm:hidden"
+          className="flex shrink-0 justify-center pt-2.5 pb-0.5 sm:hidden"
           aria-hidden="true"
         >
-          <div className="h-1 w-10 rounded-full bg-white/[0.16]" />
+          <div className="h-1 w-9 rounded-full bg-white/[0.16]" />
         </div>
 
-        <div className="shrink-0 px-5 pt-3 pb-4 sm:pt-5">
+        <div className="shrink-0 px-5 pt-2.5 pb-3 sm:pt-4">
           <h2 className="text-base font-bold tracking-tight text-[#F4F5F7]">
             {title}
           </h2>
@@ -99,7 +99,7 @@ export function ModalShell({
 
         <div
           className={`min-h-0 flex-1 overflow-y-auto px-5 ${
-            footer ? 'pb-5' : `${bottomPadClass} sm:pb-6`
+            footer ? 'pb-4' : `${bottomPadClass} sm:pb-5`
           }`}
         >
           {children}
@@ -107,7 +107,7 @@ export function ModalShell({
 
         {footer && (
           <div
-            className={`${bottomPadClass} shrink-0 border-t border-white/[0.07] bg-[#16191E] px-5 pt-3.5`}
+            className={`${bottomPadClass} shrink-0 border-t border-white/[0.06] bg-[#171A20] px-5 pt-3`}
           >
             {footer}
           </div>

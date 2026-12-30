@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 import type { Workout } from '../types/workout';
@@ -120,7 +120,7 @@ export function EditWorkoutModal({
               onChange={(e) => setName(e.target.value)}
               placeholder="Название тренировки"
               autoComplete="off"
-              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0F1115] px-3.5 text-sm font-semibold text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 text-sm font-semibold text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
             />
           </div>
 
@@ -143,7 +143,7 @@ export function EditWorkoutModal({
                       className={`min-h-[44px] truncate rounded-xl border px-3 py-2 text-center font-mono text-xs font-semibold uppercase transition-colors ${
                         active
                           ? 'border-[#10E881] bg-[#10E881] text-[#07120C]'
-                          : 'border-white/[0.08] bg-[#101216] text-[#9BA1AE] hover:border-white/[0.16] hover:text-[#F4F5F7]'
+                          : 'border-white/[0.08] bg-[#0D0F12] text-[#9BA1AE] hover:border-white/[0.16] hover:text-[#F4F5F7]'
                       }`}
                     >
                       {g.name}
@@ -167,7 +167,7 @@ export function EditWorkoutModal({
                     className={`flex items-center justify-between rounded-xl border transition-colors ${
                       active
                         ? 'border-[#10E881] bg-[#10E881] text-[#07120C]'
-                        : 'border-white/[0.08] bg-[#101216] text-[#F4F5F7]'
+                        : 'border-white/[0.08] bg-[#0D0F12] text-[#F4F5F7]'
                     }`}
                   >
                     <button
@@ -177,7 +177,7 @@ export function EditWorkoutModal({
                     >
                       <span
                         className={`text-xs ${
-                          active ? 'text-[#07120C]/70' : 'text-[#68707E]'
+                          active ? 'text-[#07120C]/70' : 'text-[#6E7685]'
                         }`}
                       >
                         Подход #{idx + 1}
@@ -193,7 +193,7 @@ export function EditWorkoutModal({
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-r-xl transition-colors ${
                         active
                           ? 'text-[#07120C]/70 hover:text-[#07120C]'
-                          : 'text-[#68707E] hover:text-[#F05252]'
+                          : 'text-[#6E7685] hover:text-[#F05252]'
                       }`}
                     >
                       <X className="h-4 w-4" strokeWidth={2.2} />
@@ -221,7 +221,7 @@ export function EditWorkoutModal({
                   inputMode="decimal"
                   value={editW}
                   onChange={(e) => setEditW(e.target.value)}
-                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0F1115] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
                 />
               </div>
               <div>
@@ -239,24 +239,24 @@ export function EditWorkoutModal({
                   inputMode="numeric"
                   value={editR}
                   onChange={(e) => setEditR(e.target.value)}
-                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0F1115] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
                 />
               </div>
             </div>
           )}
 
-          <div className="flex gap-3 pt-2">
+          <div className="flex gap-2.5 pt-1">
             <button
               type="button"
               onClick={onClose}
-              className="h-12 flex-1 rounded-xl border border-white/[0.1] bg-[#1F232A] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#262B34] active:scale-[0.98]"
+              className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
             >
               Отмена
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="h-12 flex-1 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
+              className="h-11 flex-1 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
             >
               Сохранить
             </button>

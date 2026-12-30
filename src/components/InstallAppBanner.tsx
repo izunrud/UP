@@ -1,4 +1,4 @@
-import { Download, Share, X } from 'lucide-react';
+﻿import { Download, Share, X } from 'lucide-react';
 
 interface InstallAppBannerProps {
   canPromptInstall: boolean;
@@ -17,7 +17,7 @@ export function InstallAppBanner({
     <div
       role="region"
       aria-label="Установка приложения"
-      className="mb-4 flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#121417] px-3.5 py-2.5 shadow-sm"
+      className="mb-3.5 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#121418] px-3.5 py-2.5 shadow-sm"
     >
       <img
         src="./icons/icon-192.png"
@@ -59,7 +59,7 @@ export function InstallAppBanner({
         type="button"
         onClick={onDismiss}
         aria-label="Скрыть подсказку установки"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#68707E] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881]"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#6E7685] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881]"
       >
         <X className="h-4 w-4" strokeWidth={2} />
       </button>

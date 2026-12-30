@@ -19,21 +19,21 @@ export function ConfirmModal({
       onClose={onCancel}
       zIndexClass="z-[70]"
     >
-      <p className="mb-6 text-sm leading-relaxed text-[#9BA1AE]">
+      <p className="mb-4 text-sm leading-relaxed text-[#9BA1AE]">
         {dialog.message}
       </p>
-      <div className="flex gap-3">
+      <div className="flex gap-2.5">
         <button
           type="button"
           onClick={onCancel}
-          className="h-12 flex-1 rounded-xl border border-white/[0.1] bg-[#1F232A] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#262B34] active:scale-[0.98]"
+          className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
         >
           Отмена
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className={`h-12 flex-1 rounded-xl text-sm font-bold transition-colors active:scale-[0.98] ${
+          className={`h-11 flex-1 rounded-xl text-sm font-bold transition-colors active:scale-[0.98] ${
             dialog.destructive
               ? 'bg-[#F05252] text-white hover:bg-[#DC3D3D]'
               : 'bg-[#10E881] text-[#07120C] hover:bg-[#0CCF72]'

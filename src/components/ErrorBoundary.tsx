@@ -49,8 +49,8 @@ export class ErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div className="flex min-h-dvh items-center justify-center bg-[#090A0C] px-5 text-[#F4F5F7]">
-          <div className="w-full max-w-sm rounded-2xl border border-white/[0.1] bg-[#14161A] p-6 text-center shadow-2xl">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#FF4D4F]/30 bg-[#FF4D4F]/10 text-[#FF4D4F]">
+          <div className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#171A20] p-6 text-center shadow-2xl">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#F05252]/30 bg-[#F05252]/10 text-[#F05252]">
               <AlertTriangle className="h-6 w-6" strokeWidth={2} />
             </div>
             <h1 className="text-base font-bold text-[#F4F5F7]">
@@ -62,7 +62,7 @@ export class ErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#10E881] text-sm font-extrabold text-[#04110A] transition-colors hover:bg-[#19F28C] active:scale-[0.98]"
+              className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
             >
               <RefreshCw className="h-4 w-4" strokeWidth={2.5} />
               <span>Обновить</span>

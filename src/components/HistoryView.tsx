@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -63,7 +63,7 @@ export function HistoryView({
   return (
     <section aria-label="История тренировок" className="pb-24 lg:pb-10">
       {/* Header row — Export & Import removed as requested; only Clean Clear action remains */}
-      <div className="mb-5 flex items-center justify-between gap-4">
+      <div className="mb-3.5 flex items-center justify-between gap-4">
         <h1 className="text-lg font-bold tracking-tight text-[#F4F5F7]">
           История тренировок
         </h1>
@@ -72,7 +72,7 @@ export function HistoryView({
             type="button"
             onClick={onClearAllHistory}
             aria-label="Очистить всю историю"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#1A1D22] px-3 text-xs font-semibold text-[#E2E5EB] whitespace-nowrap transition-colors duration-150 hover:border-white/[0.22] hover:bg-[#22262D] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.11] bg-[#1D2128] px-3 text-xs font-semibold text-[#E2E5EB] whitespace-nowrap transition-colors duration-150 hover:border-white/[0.2] hover:bg-[#252A33] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95"
           >
             <Trash2 className="h-3.5 w-3.5 text-[#9BA1AE]" strokeWidth={2} aria-hidden="true" />
             <span>Очистить</span>
@@ -81,23 +81,23 @@ export function HistoryView({
       </div>
 
       {!hasWorkouts ? (
-        <div className="rounded-2xl border border-dashed border-white/[0.09] bg-[#121417]/40 px-6 py-14 text-center">
+        <div className="rounded-2xl border border-dashed border-white/[0.08] bg-[#121418]/60 px-6 py-10 text-center">
           <p className="text-sm font-medium text-[#9BA1AE]">
             Тренировок пока нет
           </p>
-          <p className="mt-1.5 text-xs text-[#68707E]">
+          <p className="mt-1.5 text-xs text-[#6E7685]">
             Завершённые тренировки появятся здесь
           </p>
         </div>
       ) : (
         <>
           {/* Month Navigator */}
-          <div className="mb-6 flex items-center justify-between rounded-2xl border border-white/[0.07] bg-[#121417] px-2 py-1.5 sm:mx-auto sm:max-w-md">
+          <div className="mb-4 flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#121418] px-2 py-1.5 sm:mx-auto sm:max-w-md">
             <button
               type="button"
               onClick={onPrevMonth}
               aria-label="Предыдущий месяц"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-[#9BA1AE] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#9BA1AE] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
             >
               <ChevronLeft className="h-5 w-5" strokeWidth={2.2} />
             </button>
@@ -108,20 +108,20 @@ export function HistoryView({
               type="button"
               onClick={onNextMonth}
               aria-label="Следующий месяц"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-[#9BA1AE] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#9BA1AE] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
             >
               <ChevronRight className="h-5 w-5" strokeWidth={2.2} />
             </button>
           </div>
 
           {weekFolders.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/[0.09] bg-[#121417]/40 px-6 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-white/[0.08] bg-[#121418]/60 px-6 py-10 text-center">
               <p className="text-sm font-medium text-[#9BA1AE]">
                 В этом месяце нет тренировок
               </p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-2.5">
               {weekFolders.map((folder) => {
                 const isFolderOpen = Boolean(expandedWeeks[folder.weekKey]);
                 return (
@@ -130,7 +130,7 @@ export function HistoryView({
                       type="button"
                       onClick={() => toggleWeek(folder.weekKey)}
                       aria-expanded={isFolderOpen}
-                      className="flex min-h-[52px] w-full items-center justify-between rounded-2xl border border-white/[0.08] bg-[#16191E] px-4 py-3 text-left transition-colors duration-150 hover:border-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-[0.995]"
+                      className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-white/[0.08] bg-[#171A20] px-4 py-2.5 text-left transition-colors duration-150 hover:border-white/[0.15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-[0.995]"
                     >
                       <span className="font-mono text-sm font-semibold tabular-nums text-[#F4F5F7]">
                         {folder.label}
@@ -140,7 +140,7 @@ export function HistoryView({
                           {pluralizeWorkouts(folder.workouts.length)}
                         </span>
                         <ChevronDown
-                          className={`h-4 w-4 text-[#68707E] transition-transform duration-200 ${
+                          className={`h-4 w-4 text-[#6E7685] transition-transform duration-200 ${
                             isFolderOpen ? 'rotate-180 text-[#10E881]' : ''
                           }`}
                           strokeWidth={2.2}
@@ -150,7 +150,7 @@ export function HistoryView({
                     </button>
 
                     {isFolderOpen && (
-                      <div className="mt-3 grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+                      <div className="mt-2.5 grid grid-cols-1 items-start gap-2.5 lg:grid-cols-2">
                         {folder.workouts.map((w) => {
                           const isWorkoutOpen = Boolean(expandedWorkouts[w.id]);
                           const d = new Date(w.date);
@@ -167,10 +167,10 @@ export function HistoryView({
                           return (
                             <article
                               key={w.id}
-                              className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#121417] transition-colors duration-150 ${
+                              className={`flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#121418] transition-colors duration-150 ${
                                 isWorkoutOpen
-                                  ? 'border-white/[0.14]'
-                                  : 'border-white/[0.07]'
+                                  ? 'border-white/[0.15]'
+                                  : 'border-white/[0.08]'
                               }`}
                             >
                               <div>
@@ -182,7 +182,7 @@ export function HistoryView({
                                 >
                                   <div className="min-w-0 flex-1">
                                     <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-xs tabular-nums">
-                                      <span className="text-[#68707E]">
+                                      <span className="text-[#6E7685]">
                                         {dateStr} · {timeStr}
                                       </span>
                                       <span className="font-semibold text-[#10E881]">
@@ -194,7 +194,7 @@ export function HistoryView({
                                     </div>
                                   </div>
                                   <ChevronDown
-                                    className={`h-4 w-4 shrink-0 text-[#68707E] transition-transform duration-200 ${
+                                    className={`h-4 w-4 shrink-0 text-[#6E7685] transition-transform duration-200 ${
                                       isWorkoutOpen ? 'rotate-180 text-[#F4F5F7]' : ''
                                     }`}
                                     strokeWidth={2.2}
@@ -211,7 +211,7 @@ export function HistoryView({
                                             <span className="font-mono text-xs font-bold tracking-wide text-[#10E881] uppercase">
                                               {group.name}
                                             </span>
-                                            <span className="font-mono text-xs tabular-nums text-[#68707E]">
+                                            <span className="font-mono text-xs tabular-nums text-[#6E7685]">
                                               {formatTonnage(group.tonnage)}
                                             </span>
                                           </div>
@@ -221,12 +221,12 @@ export function HistoryView({
                                                 key={s.id}
                                                 className="flex items-center justify-between font-mono text-xs tabular-nums text-[#F4F5F7]"
                                               >
-                                                <span className="text-[#68707E]">
+                                                <span className="text-[#6E7685]">
                                                   #{idx + 1}
                                                 </span>
                                                 <span>
                                                   {formatWeight(s.w)}
-                                                  <span className="mx-1.5 text-[#68707E]">
+                                                  <span className="mx-1.5 text-[#6E7685]">
                                                     ×
                                                   </span>
                                                   {s.r}

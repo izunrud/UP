@@ -84,7 +84,7 @@ export function AccountModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-12 rounded-xl border border-white/[0.12] bg-[#1A1D22] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#23272F] active:scale-[0.98]"
+              className="h-11 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
             >
               Закрыть
             </button>
@@ -92,7 +92,7 @@ export function AccountModal({
               type="button"
               onClick={onSignOut}
               disabled={authBusy}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#FF4D4F]/30 bg-[#FF4D4F]/10 text-sm font-bold text-[#FF6B6D] transition-colors hover:bg-[#FF4D4F]/18 active:scale-[0.98] disabled:opacity-50"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#F05252]/30 bg-[#F05252]/10 text-sm font-bold text-[#F05252] transition-colors hover:bg-[#F05252]/18 active:scale-[0.98] disabled:opacity-50"
             >
               {authBusy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -106,7 +106,7 @@ export function AccountModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#1A1D22] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#23272F] active:scale-[0.98]"
+            className="h-11 w-full rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
           >
             Закрыть
           </button>
@@ -114,18 +114,18 @@ export function AccountModal({
       }
     >
       {user ? (
-        <div className="space-y-4">
-          <div className="flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-[#0F1115] p-3.5">
+        <div className="space-y-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0D0F12] p-3">
             {showPhoto ? (
               <img
                 src={user.photoURL!}
                 alt={user.displayName || 'Аватар'}
                 referrerPolicy="no-referrer"
                 onError={() => setFailedPhotoUrl(user.photoURL)}
-                className="h-12 w-12 shrink-0 rounded-full border border-white/[0.12] object-cover"
+                className="h-11 w-11 shrink-0 rounded-full border border-white/[0.12] object-cover"
               />
             ) : (
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#1A1D22] text-base font-extrabold text-[#F4F5F7]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#1D2128] text-base font-extrabold text-[#F4F5F7]">
                 {initial}
               </div>
             )}
@@ -141,32 +141,32 @@ export function AccountModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0F1115] px-3.5 py-2.5 text-xs font-medium text-[#C5CAD4]">
+          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5 text-xs font-medium text-[#C5CAD4]">
             <Cloud className="h-4 w-4 shrink-0 text-[#10E881]" strokeWidth={2} />
             <span>Тренировки, шаблоны и статистика сохраняются в облаке</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-white/[0.07] bg-[#0F1115] px-3.5 py-3">
-              <div className="text-[11px] font-medium text-[#6B7280]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5">
+              <div className="text-[11px] font-medium text-[#6E7685]">
                 Тренировок
               </div>
-              <div className="mt-1 font-mono text-lg font-extrabold text-[#F4F5F7]">
+              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-[#F4F5F7]">
                 {workoutsCount}
               </div>
             </div>
-            <div className="rounded-xl border border-white/[0.07] bg-[#0F1115] px-3.5 py-3">
-              <div className="text-[11px] font-medium text-[#6B7280]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5">
+              <div className="text-[11px] font-medium text-[#6E7685]">
                 Шаблонов
               </div>
-              <div className="mt-1 font-mono text-lg font-extrabold text-[#F4F5F7]">
+              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-[#F4F5F7]">
                 {templatesCount}
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           <p className="text-sm leading-relaxed text-[#9BA1AE]">
             Войдите через Google-аккаунт, чтобы ваша история тренировок,
             статистика и шаблоны автоматически сохранялись в облаке и не
@@ -174,7 +174,7 @@ export function AccountModal({
           </p>
 
           {hasLocalData && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#0F1115] px-3.5 py-2.5 text-xs leading-relaxed text-[#C5CAD4]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5 text-xs leading-relaxed text-[#C5CAD4]">
               На устройстве уже есть записи (тренировок: {workoutsCount},
               шаблонов: {templatesCount}). После входа они автоматически
               перенесутся в ваш аккаунт.
@@ -184,7 +184,7 @@ export function AccountModal({
           {authError && (
             <div
               role="alert"
-              className="rounded-xl border border-[#FF4D4F]/30 bg-[#FF4D4F]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[#FF8A8C]"
+              className="rounded-xl border border-[#F05252]/30 bg-[#F05252]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[#F05252]"
             >
               {authError}
             </div>
@@ -194,7 +194,7 @@ export function AccountModal({
             type="button"
             onClick={onSignInGoogle}
             disabled={authBusy}
-            className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F4F5F7] px-4 text-sm font-bold text-[#090A0C] transition-colors hover:bg-white active:scale-[0.98] disabled:opacity-60"
+            className="inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F4F5F7] px-4 text-sm font-bold text-[#090A0C] transition-colors hover:bg-white active:scale-[0.98] disabled:opacity-60"
           >
             {authBusy ? (
               <Loader2 className="h-4 w-4 animate-spin text-[#090A0C]" />
@@ -207,7 +207,7 @@ export function AccountModal({
       )}
 
       {canShowInstallUi && (
-        <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0F1115] p-3">
+        <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0D0F12] p-3">
           <img
             src="./icons/icon-192.png"
             alt=""

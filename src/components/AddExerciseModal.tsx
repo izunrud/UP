@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 import {
@@ -106,7 +106,7 @@ export function AddExerciseModal({
             }}
             placeholder="Например, Жим лёжа"
             autoComplete="off"
-            className={`h-12 w-full rounded-xl border bg-[#0F1115] px-3.5 text-sm font-medium text-[#F4F5F7] placeholder:text-[#68707E] focus:outline-none ${
+            className={`h-12 w-full rounded-xl border bg-[#0D0F12] px-3.5 text-sm font-medium text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none ${
               errors.ex
                 ? 'border-[#F05252]'
                 : 'border-white/[0.1] focus:border-[#10E881]'
@@ -117,7 +117,7 @@ export function AddExerciseModal({
             <div
               role="listbox"
               aria-label="Подсказки упражнений"
-              className="absolute inset-x-0 top-[calc(100%+4px)] z-30 max-h-48 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#1A1D22] shadow-xl"
+              className="absolute inset-x-0 top-[calc(100%+4px)] z-30 max-h-48 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#1D2128] shadow-xl"
             >
               {suggestions.map((item) => (
                 <button
@@ -167,7 +167,7 @@ export function AddExerciseModal({
                 }
               }}
               placeholder="80"
-              className={`h-12 w-full rounded-xl border bg-[#0F1115] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] placeholder:text-[#68707E] focus:outline-none ${
+              className={`h-12 w-full rounded-xl border bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none ${
                 errors.w
                   ? 'border-[#F05252]'
                   : 'border-white/[0.1] focus:border-[#10E881]'
@@ -201,7 +201,7 @@ export function AddExerciseModal({
                 }
               }}
               placeholder="10"
-              className={`h-12 w-full rounded-xl border bg-[#0F1115] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] placeholder:text-[#68707E] focus:outline-none ${
+              className={`h-12 w-full rounded-xl border bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none ${
                 errors.r
                   ? 'border-[#F05252]'
                   : 'border-white/[0.1] focus:border-[#10E881]'
@@ -224,7 +224,7 @@ export function AddExerciseModal({
               onClick={() => setSetsCount((c) => Math.max(1, c - 1))}
               disabled={setsCount <= 1}
               aria-label="Уменьшить количество подходов"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0F1115] text-[#F4F5F7] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0D0F12] text-[#F4F5F7] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
             >
               <Minus className="h-4 w-4" strokeWidth={2.4} />
             </button>
@@ -242,14 +242,14 @@ export function AddExerciseModal({
                   setSetsCount(Math.min(10, Math.max(1, v)));
                 }
               }}
-              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0F1115] text-center font-mono text-base font-semibold tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] text-center font-mono text-base font-semibold tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setSetsCount((c) => Math.min(10, c + 1))}
               disabled={setsCount >= 10}
               aria-label="Увеличить количество подходов"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0F1115] text-[#F4F5F7] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0D0F12] text-[#F4F5F7] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
             >
               <Plus className="h-4 w-4" strokeWidth={2.4} />
             </button>
@@ -262,17 +262,17 @@ export function AddExerciseModal({
           </p>
         )}
 
-        <div className="flex gap-3 pt-2">
+        <div className="flex gap-2.5 pt-1">
           <button
             type="button"
             onClick={onClose}
-            className="h-12 flex-1 rounded-xl border border-white/[0.1] bg-[#1F232A] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#262B34] active:scale-[0.98]"
+            className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
           >
             Отмена
           </button>
           <button
             type="submit"
-            className="h-12 flex-1 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
+            className="h-11 flex-1 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
           >
             Добавить
           </button>

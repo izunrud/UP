@@ -83,7 +83,7 @@ export function Header({
           {!authReady ? (
             <div
               aria-hidden="true"
-              className="h-9 w-9 rounded-full border border-white/[0.08] bg-[#14161A]"
+              className="h-9 w-9 rounded-full border border-white/[0.08] bg-[#121418]"
             />
           ) : user ? (
             <button
@@ -91,7 +91,7 @@ export function Header({
               onClick={onOpenAccount}
               aria-label="Профиль"
               title={user.displayName || user.email || 'Профиль'}
-              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/[0.14] bg-[#1A1D22] text-xs font-extrabold text-[#F4F5F7] transition-colors hover:border-white/[0.26] hover:bg-[#23272F] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
+              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/[0.12] bg-[#1D2128] text-xs font-extrabold text-[#F4F5F7] transition-colors hover:border-white/[0.22] hover:bg-[#252A33] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
             >
               {showPhoto ? (
                 <img
@@ -111,7 +111,7 @@ export function Header({
               onClick={onOpenAccount}
               aria-label="Профиль и вход"
               title="Профиль"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-[#1A1D22] text-[#9BA1AE] transition-colors hover:border-white/[0.24] hover:bg-[#23272F] hover:text-[#F4F5F7] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.11] bg-[#1D2128] text-[#9BA1AE] transition-colors hover:border-white/[0.22] hover:bg-[#252A33] hover:text-[#F4F5F7] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
             >
               <UserIcon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
             </button>

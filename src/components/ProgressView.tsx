@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search, Trophy, X } from 'lucide-react';
 import type { PeriodType, Workout } from '../types/workout';
 import {
@@ -79,11 +79,11 @@ export function ProgressView({
   if (workouts.length === 0) {
     return (
       <section aria-label="Статистика тренировок" className="pb-24 lg:pb-10">
-        <div className="rounded-2xl border border-dashed border-white/[0.09] bg-[#121417]/40 px-6 py-14 text-center">
+        <div className="rounded-2xl border border-dashed border-white/[0.08] bg-[#121418]/60 px-6 py-10 text-center">
           <p className="text-sm font-medium text-[#9BA1AE]">
             Нет данных для расчёта
           </p>
-          <p className="mt-1.5 text-xs text-[#68707E]">
+          <p className="mt-1.5 text-xs text-[#6E7685]">
             Сохраните хотя бы одну тренировку, чтобы увидеть статистику тоннажа и
             максимумы по упражнениям
           </p>
@@ -94,10 +94,10 @@ export function ProgressView({
 
   return (
     <section aria-label="Статистика тренировок" className="pb-24 lg:pb-10">
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12 lg:items-start">
         {/* Chart Panel */}
-        <div className="rounded-2xl border border-white/[0.07] bg-[#121417] p-4 sm:p-6 lg:col-span-7">
-          <div className="mb-5 flex items-baseline justify-between gap-4">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121418] p-4 sm:p-5 lg:col-span-7">
+          <div className="mb-3.5 flex items-baseline justify-between gap-4">
             <h1 className="text-sm font-semibold tracking-wide text-[#9BA1AE]">
               Общий тоннаж
             </h1>
@@ -110,7 +110,7 @@ export function ProgressView({
           <div
             role="tablist"
             aria-label="Период статистики"
-            className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-[#090A0C] p-1"
+            className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-[#0D0F12] p-1"
           >
             {PERIOD_TABS.map(({ id, label }) => {
               const active = period === id;
@@ -121,7 +121,7 @@ export function ProgressView({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectPeriod(id)}
-                  className={`h-10 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] ${
+                  className={`h-9 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] ${
                     active
                       ? 'bg-[#10E881] text-[#07120C]'
                       : 'text-[#9BA1AE] hover:text-[#F4F5F7]'
@@ -134,14 +134,14 @@ export function ProgressView({
           </div>
 
           {/* Period Navigation */}
-          <div className="mb-5 flex items-center justify-between">
+          <div className="mb-3.5 flex items-center justify-between">
             <button
               type="button"
               onClick={() => handleShift(-1)}
               aria-label="Предыдущий период"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.07] bg-[#1A1D22] text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.11] bg-[#1D2128] text-[#9BA1AE] transition-colors hover:border-white/[0.2] hover:bg-[#252A33] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
             >
-              <ChevronLeft className="h-5 w-5" strokeWidth={2.2} />
+              <ChevronLeft className="h-4.5 w-4.5" strokeWidth={2.2} />
             </button>
             <span className="font-mono text-sm font-semibold tabular-nums text-[#F4F5F7]">
               {stats.periodLabel}
@@ -150,19 +150,19 @@ export function ProgressView({
               type="button"
               onClick={() => handleShift(1)}
               aria-label="Следующий период"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.07] bg-[#1A1D22] text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.11] bg-[#1D2128] text-[#9BA1AE] transition-colors hover:border-white/[0.2] hover:bg-[#252A33] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-95"
             >
-              <ChevronRight className="h-5 w-5" strokeWidth={2.2} />
+              <ChevronRight className="h-4.5 w-4.5" strokeWidth={2.2} />
             </button>
           </div>
 
           {/* Selected bar info line */}
-          <div className="mb-3 flex min-h-[28px] items-center justify-between gap-2 text-xs">
+          <div className="mb-2.5 flex min-h-[24px] items-center justify-between gap-2 text-xs">
             {selectedBar ? (
               <>
                 <span className="font-mono font-medium tabular-nums text-[#F4F5F7]">
                   <span className="text-[#9BA1AE]">{selectedBar.tooltipDate}</span>
-                  <span className="mx-1.5 text-[#68707E]">·</span>
+                  <span className="mx-1.5 text-[#6E7685]">·</span>
                   <span className="text-[#10E881]">
                     {formatTonnage(selectedBar.value)}
                   </span>
@@ -178,14 +178,14 @@ export function ProgressView({
                 </button>
               </>
             ) : (
-              <span className="text-[#68707E]">
+              <span className="text-[#6E7685]">
                 Нажмите на столбец для детализации
               </span>
             )}
           </div>
 
           {/* Bar Chart */}
-          <div className="rounded-xl border border-white/[0.05] bg-[#0B0C0F] px-2 pt-5 pb-3 sm:px-3">
+          <div className="rounded-xl border border-white/[0.06] bg-[#0D0F12] px-2 pt-4 pb-2.5 sm:px-3">
             <div
               className={`relative flex h-40 items-end ${
                 stats.bars.length > 7 ? 'gap-1 sm:gap-2' : 'gap-1.5 sm:gap-2'
@@ -243,7 +243,7 @@ export function ProgressView({
                       stats.bars.length > 7
                         ? 'text-[9px] sm:text-[10px]'
                         : 'text-[10px] sm:text-[11px]'
-                    } ${isSelected ? 'text-[#F4F5F7]' : 'text-[#68707E]'}`}
+                    } ${isSelected ? 'text-[#F4F5F7]' : 'text-[#6E7685]'}`}
                   >
                     {bar.label}
                   </span>
@@ -254,22 +254,22 @@ export function ProgressView({
         </div>
 
         {/* Exercise Tonnage Breakdown Panel */}
-        <div className="rounded-2xl border border-white/[0.07] bg-[#121417] p-4 sm:p-6 lg:col-span-5">
-          <div className="mb-4 flex items-baseline justify-between gap-2">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121418] p-4 sm:p-5 lg:col-span-5">
+          <div className="mb-3.5 flex items-baseline justify-between gap-2">
             <h2 className="text-sm font-semibold tracking-wide text-[#9BA1AE]">
               Тоннаж по упражнениям
             </h2>
-            <span className="font-mono text-xs tabular-nums text-[#68707E]">
+            <span className="font-mono text-xs tabular-nums text-[#6E7685]">
               {selectedBar ? selectedBar.tooltipDate : stats.periodLabel}
             </span>
           </div>
 
           {breakdown.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-8 text-center text-xs text-[#68707E]">
+            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-7 text-center text-xs text-[#6E7685]">
               Нет данных за выбранный период
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {breakdown.map((item) => (
                 <div key={item.name} className="space-y-1.5">
                   <div className="flex items-baseline justify-between gap-3">
@@ -280,13 +280,13 @@ export function ProgressView({
                       {formatTonnage(item.tonnage)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-[#68707E]">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-[#6E7685]">
                     <span>Макс. вес</span>
                     <span className="text-[#9BA1AE]">
                       <span className="font-semibold text-[#F4F5F7]">
                         {formatWeight(item.maxWeight)} кг
                       </span>
-                      <span className="mx-1 text-[#68707E]">×</span>
+                      <span className="mx-1 text-[#6E7685]">×</span>
                       <span>{item.maxWeightReps} повт.</span>
                     </span>
                   </div>
@@ -303,8 +303,8 @@ export function ProgressView({
         </div>
 
         {/* All-Time Exercise Records (Max Weight & Max Reps at Max Weight) */}
-        <div className="rounded-2xl border border-white/[0.07] bg-[#121417] p-4 sm:p-6 lg:col-span-12">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121418] p-4 sm:p-5 lg:col-span-12">
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Trophy
                 className="h-4 w-4 shrink-0 text-[#10E881]"
@@ -315,15 +315,15 @@ export function ProgressView({
                 Максимумы по упражнениям
               </h2>
             </div>
-            <span className="font-mono text-xs tabular-nums text-[#68707E]">
+            <span className="font-mono text-xs tabular-nums text-[#6E7685]">
               За всё время · {records.length}
             </span>
           </div>
 
           {records.length > 6 && (
-            <div className="relative mb-4">
+            <div className="relative mb-3">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#68707E]"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E7685]"
                 aria-hidden="true"
               />
               <label htmlFor="records-search-input" className="sr-only">
@@ -336,14 +336,14 @@ export function ProgressView({
                 onChange={(e) => setRecordsQuery(e.target.value)}
                 placeholder="Поиск упражнения..."
                 autoComplete="off"
-                className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#0B0C0F] pr-9 pl-10 text-sm text-[#F4F5F7] placeholder:text-[#68707E] focus:border-[#10E881] focus:outline-none"
+                className="h-10 w-full rounded-xl border border-white/[0.11] bg-[#0D0F12] pr-9 pl-10 text-sm text-[#F4F5F7] placeholder:text-[#6E7685] focus:border-[#10E881] focus:outline-none"
               />
               {recordsQuery && (
                 <button
                   type="button"
                   onClick={() => setRecordsQuery('')}
                   aria-label="Очистить поиск"
-                  className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#68707E] transition-colors hover:text-[#F4F5F7]"
+                  className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#6E7685] transition-colors hover:text-[#F4F5F7]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -352,26 +352,26 @@ export function ProgressView({
           )}
 
           {filteredRecords.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-8 text-center text-xs text-[#68707E]">
+            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-7 text-center text-xs text-[#6E7685]">
               {records.length === 0
                 ? 'Нет данных о подходах'
                 : 'Упражнения по запросу не найдены'}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {filteredRecords.map((record) => {
                 const dateLabel = formatShortDate(record.achievedAt);
                 return (
                   <div
                     key={record.name}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#0B0C0F] px-3.5 py-3"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#0D0F12] px-3.5 py-2.5"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-mono text-xs font-bold tracking-wide text-[#F4F5F7] uppercase">
                         {record.name}
                       </div>
                       {dateLabel && (
-                        <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#68707E]">
+                        <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#6E7685]">
                           {dateLabel}
                         </div>
                       )}

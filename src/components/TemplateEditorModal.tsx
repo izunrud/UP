@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -284,25 +284,25 @@ export function TemplateEditorModal({
       onClose={onClose}
       maxWidthClass="max-w-lg"
       footer={
-        <div className="flex gap-3">
+        <div className="flex gap-2.5">
           <button
             type="button"
             onClick={onClose}
-            className="h-12 flex-1 rounded-xl border border-white/[0.1] bg-[#1F232A] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#262B34] active:scale-[0.98]"
+            className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
           >
             Отмена
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="h-12 flex-1 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
+            className="h-11 flex-1 rounded-xl bg-[#10E881] text-sm font-bold text-[#07120C] transition-colors hover:bg-[#0CCF72] active:scale-[0.98]"
           >
             Сохранить
           </button>
         </div>
       }
     >
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Template Name */}
         <div>
           <label
@@ -319,7 +319,7 @@ export function TemplateEditorModal({
             onChange={(e) => setName(e.target.value)}
             placeholder="Например, День ног"
             autoComplete="off"
-            className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0F1115] px-3.5 text-sm font-semibold text-[#F4F5F7] placeholder:font-normal placeholder:text-[#68707E] focus:border-[#10E881] focus:outline-none"
+            className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 text-sm font-semibold text-[#F4F5F7] placeholder:font-normal placeholder:text-[#6E7685] focus:border-[#10E881] focus:outline-none"
           />
         </div>
 
@@ -332,7 +332,7 @@ export function TemplateEditorModal({
             Добавить упражнение
           </label>
           <div className="relative">
-            <div className="flex h-12 items-center rounded-xl border border-white/[0.1] bg-[#0F1115] p-1.5 transition-colors focus-within:border-[#10E881]">
+            <div className="flex h-12 items-center rounded-xl border border-white/[0.1] bg-[#0D0F12] p-1.5 transition-colors focus-within:border-[#10E881]">
               <input
                 id="tmpl-new-ex"
                 type="text"
@@ -353,7 +353,7 @@ export function TemplateEditorModal({
                 }}
                 placeholder="Название упражнения"
                 autoComplete="off"
-                className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-[#F4F5F7] placeholder:text-[#68707E] focus:outline-none"
+                className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none"
               />
               <button
                 type="button"
@@ -372,7 +372,7 @@ export function TemplateEditorModal({
               <div
                 role="listbox"
                 aria-label="Подсказки упражнений"
-                className="absolute inset-x-0 top-[calc(100%+4px)] z-30 max-h-44 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#1A1D22] shadow-xl"
+                className="absolute inset-x-0 top-[calc(100%+4px)] z-30 max-h-44 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#1D2128] shadow-xl"
               >
                 {suggestions.map((item) => (
                   <button
@@ -398,18 +398,18 @@ export function TemplateEditorModal({
           <div className="mb-2.5 flex items-center justify-between text-xs text-[#9BA1AE]">
             <span className="font-medium">Упражнения</span>
             {exercises.length > 0 && (
-              <span className="tabular-nums text-[#68707E]">
+              <span className="tabular-nums text-[#6E7685]">
                 {exercises.length}
               </span>
             )}
           </div>
 
           {exercises.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/[0.09] bg-[#0F1115]/60 px-4 py-8 text-center">
+            <div className="rounded-2xl border border-dashed border-white/[0.09] bg-[#0D0F12]/60 px-4 py-8 text-center">
               <p className="text-xs font-medium text-[#9BA1AE]">
                 Список упражнений пуст
               </p>
-              <p className="mt-1 text-[11px] text-[#68707E]">
+              <p className="mt-1 text-[11px] text-[#6E7685]">
                 Введите название выше и нажмите «Добавить»
               </p>
             </div>
@@ -425,7 +425,7 @@ export function TemplateEditorModal({
                 return (
                   <div
                     key={ex.uid}
-                    className={`overflow-hidden rounded-2xl border bg-[#101216] transition-colors duration-150 ${
+                    className={`overflow-hidden rounded-2xl border bg-[#0D0F12] transition-colors duration-150 ${
                       isOpen ? 'border-white/[0.14]' : 'border-white/[0.07]'
                     }`}
                   >
@@ -437,20 +437,20 @@ export function TemplateEditorModal({
                       className="flex min-h-[58px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#10E881]"
                     >
                       <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <span className="w-5 shrink-0 font-mono text-xs font-semibold tabular-nums text-[#68707E]">
+                        <span className="w-5 shrink-0 font-mono text-xs font-semibold tabular-nums text-[#6E7685]">
                           {String(exIdx + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="truncate font-mono text-[13px] font-bold tracking-wide text-[#F4F5F7] uppercase">
                             {ex.ex}
                           </div>
-                          <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#68707E]">
+                          <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#6E7685]">
                             {summary}
                           </div>
                         </div>
                       </div>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#68707E] transition-transform duration-200 ${
+                        className={`h-4 w-4 shrink-0 text-[#6E7685] transition-transform duration-200 ${
                           isOpen ? 'rotate-180 text-[#10E881]' : ''
                         }`}
                         strokeWidth={2.2}
@@ -479,7 +479,7 @@ export function TemplateEditorModal({
                               }}
                               aria-label="Новое название упражнения"
                               autoFocus
-                              className="h-10 min-w-0 flex-1 rounded-xl border border-white/[0.14] bg-[#181B20] px-3 text-xs font-semibold text-[#F4F5F7] uppercase focus:border-[#10E881] focus:outline-none"
+                              className="h-10 min-w-0 flex-1 rounded-xl border border-white/[0.14] bg-[#1D2128] px-3 text-xs font-semibold text-[#F4F5F7] uppercase focus:border-[#10E881] focus:outline-none"
                             />
                             <button
                               type="button"
@@ -498,7 +498,7 @@ export function TemplateEditorModal({
                                 onClick={() => handleMoveExercise(exIdx, -1)}
                                 disabled={exIdx === 0}
                                 aria-label={`Поднять ${ex.ex} выше`}
-                                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.07] bg-[#16191E] text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7] disabled:opacity-30 disabled:hover:border-white/[0.07] disabled:hover:text-[#9BA1AE]"
+                                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.07] bg-[#171A20] text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7] disabled:opacity-30 disabled:hover:border-white/[0.07] disabled:hover:text-[#9BA1AE]"
                               >
                                 <ArrowUp className="h-3.5 w-3.5" />
                               </button>
@@ -507,7 +507,7 @@ export function TemplateEditorModal({
                                 onClick={() => handleMoveExercise(exIdx, 1)}
                                 disabled={exIdx === exercises.length - 1}
                                 aria-label={`Опустить ${ex.ex} ниже`}
-                                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.07] bg-[#16191E] text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7] disabled:opacity-30 disabled:hover:border-white/[0.07] disabled:hover:text-[#9BA1AE]"
+                                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.07] bg-[#171A20] text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7] disabled:opacity-30 disabled:hover:border-white/[0.07] disabled:hover:text-[#9BA1AE]"
                               >
                                 <ArrowDown className="h-3.5 w-3.5" />
                               </button>
@@ -515,7 +515,7 @@ export function TemplateEditorModal({
                                 type="button"
                                 onClick={() => handleStartRename(ex)}
                                 aria-label={`Переименовать ${ex.ex}`}
-                                className="flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.07] bg-[#16191E] px-2.5 text-xs font-medium text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7]"
+                                className="flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.07] bg-[#171A20] px-2.5 text-xs font-medium text-[#9BA1AE] transition-colors hover:border-white/[0.15] hover:text-[#F4F5F7]"
                               >
                                 <SquarePen className="h-3.5 w-3.5" strokeWidth={2} />
                                 <span>Название</span>
@@ -534,7 +534,7 @@ export function TemplateEditorModal({
                         )}
 
                         {/* Set Table Headers */}
-                        <div className="mb-1.5 grid grid-cols-[24px_1fr_1fr_36px] items-center gap-2 px-0.5 text-[11px] font-medium text-[#68707E]">
+                        <div className="mb-1.5 grid grid-cols-[24px_1fr_1fr_36px] items-center gap-2 px-0.5 text-[11px] font-medium text-[#6E7685]">
                           <span className="text-center">#</span>
                           <span className="text-center">Вес, кг</span>
                           <span className="text-center">Повторы</span>
@@ -548,7 +548,7 @@ export function TemplateEditorModal({
                               key={s.uid}
                               className="grid grid-cols-[24px_1fr_1fr_36px] items-center gap-2"
                             >
-                              <span className="text-center font-mono text-xs font-medium tabular-nums text-[#68707E]">
+                              <span className="text-center font-mono text-xs font-medium tabular-nums text-[#6E7685]">
                                 {setIdx + 1}
                               </span>
                               <input
@@ -567,7 +567,7 @@ export function TemplateEditorModal({
                                     e.target.value
                                   )
                                 }
-                                className="h-11 w-full rounded-xl border border-white/[0.09] bg-[#181B20] px-2.5 text-center font-mono text-sm font-medium tabular-nums text-[#F4F5F7] placeholder:text-[#68707E] focus:border-[#10E881] focus:outline-none"
+                                className="h-11 w-full rounded-xl border border-white/[0.09] bg-[#1D2128] px-2.5 text-center font-mono text-sm font-medium tabular-nums text-[#F4F5F7] placeholder:text-[#6E7685] focus:border-[#10E881] focus:outline-none"
                               />
                               <input
                                 type="number"
@@ -585,13 +585,13 @@ export function TemplateEditorModal({
                                     e.target.value
                                   )
                                 }
-                                className="h-11 w-full rounded-xl border border-white/[0.09] bg-[#181B20] px-2.5 text-center font-mono text-sm font-medium tabular-nums text-[#F4F5F7] placeholder:text-[#68707E] focus:border-[#10E881] focus:outline-none"
+                                className="h-11 w-full rounded-xl border border-white/[0.09] bg-[#1D2128] px-2.5 text-center font-mono text-sm font-medium tabular-nums text-[#F4F5F7] placeholder:text-[#6E7685] focus:border-[#10E881] focus:outline-none"
                               />
                               <button
                                 type="button"
                                 onClick={() => handleRemoveSet(ex.uid, s.uid)}
                                 aria-label={`Удалить подход ${setIdx + 1}`}
-                                className="flex h-10 w-9 items-center justify-center rounded-lg text-[#68707E] transition-colors hover:bg-[#F05252]/12 hover:text-[#F05252]"
+                                className="flex h-10 w-9 items-center justify-center rounded-lg text-[#6E7685] transition-colors hover:bg-[#F05252]/12 hover:text-[#F05252]"
                               >
                                 <X className="h-4 w-4" strokeWidth={2.2} />
                               </button>
