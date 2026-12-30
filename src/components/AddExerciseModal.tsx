@@ -3,6 +3,7 @@ import { Minus, Plus } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 import {
   filterExerciseSuggestions,
+  parseDecimalInput,
   validateSetInput,
 } from '../utils/workoutLogic';
 
@@ -54,7 +55,7 @@ export function AddExerciseModal({
 
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
-    const wNum = parseFloat(weight);
+    const wNum = parseDecimalInput(weight);
     const rNum = parseInt(reps, 10);
     const validation = validateSetInput(ex, wNum, rNum);
 

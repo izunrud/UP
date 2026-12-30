@@ -2,7 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 import type { Workout } from '../types/workout';
-import { formatWeight, groupSetsByExercise } from '../utils/workoutLogic';
+import {
+  formatWeight,
+  groupSetsByExercise,
+  parseDecimalInput,
+} from '../utils/workoutLogic';
 
 interface EditWorkoutModalProps {
   workout: Workout | null;
@@ -79,7 +83,7 @@ export function EditWorkoutModal({
     }
 
     if (selectedSetId) {
-      const wNum = parseFloat(editW);
+      const wNum = parseDecimalInput(editW);
       const rNum = parseInt(editR, 10);
       if (
         Number.isNaN(wNum) ||

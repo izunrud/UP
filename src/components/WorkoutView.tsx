@@ -13,6 +13,7 @@ import {
   formatTonnage,
   formatWeight,
   groupSetsByExercise,
+  parseDecimalInput,
 } from '../utils/workoutLogic';
 
 interface WorkoutViewProps {
@@ -100,12 +101,12 @@ export function WorkoutView({
     }
     const updatedSets = group.sets.map((s) => {
       const draft = draftSets[s.id];
-      const w = draft ? parseFloat(draft.w) : s.w;
+      const w = draft ? parseDecimalInput(draft.w) : s.w;
       const r = draft ? parseInt(draft.r, 10) : s.r;
       return {
         id: s.id,
-        w: !Number.isNaN(w) && w > 0 ? w : s.w,
-        r: !Number.isNaN(r) && r > 0 ? r : s.r,
+        w: !Number.isNaN(w) && w > 0 && w <= 500 ? w : s.w,
+        r: !Number.isNaN(r) && r > 0 && r <= 100 ? r : s.r,
       };
     });
     const ok = onSaveExerciseEdit(originalName, draftName, updatedSets);
