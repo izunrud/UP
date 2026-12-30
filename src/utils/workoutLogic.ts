@@ -35,6 +35,10 @@ export function formatWeight(w: number): string {
   return Number.isInteger(w) ? String(w) : String(w).replace('.', ',');
 }
 
+export function parseDecimalInput(raw: string): number {
+  return parseFloat(raw.trim().replace(',', '.'));
+}
+
 export function getWeekStart(date: Date): Date {
   const d = new Date(date);
   const day = d.getDay();
@@ -56,7 +60,10 @@ export function getWeekNumber(date: Date): number {
 
 export function getWeekKey(date: Date): string {
   const start = getWeekStart(date);
-  return `${start.getFullYear()}-W${String(getWeekNumber(start)).padStart(2, '0')}`;
+  const y = start.getFullYear();
+  const m = String(start.getMonth() + 1).padStart(2, '0');
+  const d = String(start.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 export function getMonthKey(date: Date): string {
@@ -257,15 +264,16 @@ export function shiftPeriodDate(
   period: PeriodType,
   offset: number
 ): Date {
-  const next = new Date(date);
   if (period === 'week') {
+    const next = new Date(date);
     next.setDate(next.getDate() + offset * 7);
-  } else if (period === 'month') {
-    next.setFullYear(next.getFullYear() + offset);
-  } else {
-    next.setFullYear(next.getFullYear() + offset * YEAR_WINDOW_SIZE);
+    return next;
   }
-  return next;
+  if (period === 'month') {
+    // Anchor day to 1 so 31 Jan + 1 month never overflows into March
+    return new Date(date.getFullYear(), date.getMonth() + offset, 1);
+  }
+  return new Date(date.getFullYear() + offset, 0, 1);
 }
 
 export function calculatePeriodStats(
@@ -323,6 +331,66 @@ export function calculatePeriodStats(
     periodLabel = formatDateRange(periodStart, periodEnd);
   } else if (period === 'month') {
     const year = view.getFullYear();
+    const month = view.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    periodStart = new Date(year, month, 1, 0, 0, 0, 0);
+    periodEnd = new Date(year, month, daysInMonth, 23, 59, 59, 999);
+
+    // Split month into Mon–Sun calendar week slices clipped to [1..daysInMonth]
+    const weekRanges: { startDay: number; endDay: number }[] = [];
+    let dayCursor = 1;
+    while (dayCursor <= daysInMonth) {
+      const d = new Date(year, month, dayCursor);
+      const dayOfWeekMon0 = (d.getDay() + 6) % 7; // Mon=0 .. Sun=6
+      const daysUntilSunday = 6 - dayOfWeekMon0;
+      const endDay = Math.min(daysInMonth, dayCursor + daysUntilSunday);
+      weekRanges.push({ startDay: dayCursor, endDay });
+      dayCursor = endDay + 1;
+    }
+
+    const weekValues = new Array<number>(weekRanges.length).fill(0);
+    for (const w of workouts) {
+      const d = new Date(w.date);
+      if (d >= periodStart && d <= periodEnd) {
+        const dayNum = d.getDate();
+        const idx = weekRanges.findIndex(
+          (r) => dayNum >= r.startDay && dayNum <= r.endDay
+        );
+        if (idx !== -1) {
+          weekValues[idx] += w.vol || 0;
+        }
+      }
+    }
+
+    const maxVal = Math.max(1, ...weekValues);
+    for (let i = 0; i < weekRanges.length; i++) {
+      const { startDay, endDay } = weekRanges[i];
+      const filterStart = new Date(year, month, startDay, 0, 0, 0, 0);
+      const filterEnd = new Date(year, month, endDay, 23, 59, 59, 999);
+      const v = weekValues[i];
+      const label = startDay === endDay ? String(startDay) : `${startDay}–${endDay}`;
+      const tooltipDate =
+        startDay === endDay
+          ? filterStart.toLocaleDateString('ru-RU', {
+              day: '2-digit',
+              month: 'short',
+            })
+          : formatDateRange(filterStart, filterEnd);
+
+      bars.push({
+        label,
+        value: v,
+        heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
+        dateIso: filterStart.toISOString(),
+        tooltipDate,
+        filterStart,
+        filterEnd,
+      });
+    }
+
+    periodLabel = formatMonthLabel(periodStart);
+  } else {
+    const year = view.getFullYear();
     periodStart = new Date(year, 0, 1, 0, 0, 0, 0);
     periodEnd = new Date(year, 11, 31, 23, 59, 59, 999);
 
@@ -366,39 +434,6 @@ export function calculatePeriodStats(
     }
 
     periodLabel = String(year);
-  } else {
-    const endYear = view.getFullYear();
-    const startYear = endYear - (YEAR_WINDOW_SIZE - 1);
-    periodStart = new Date(startYear, 0, 1, 0, 0, 0, 0);
-    periodEnd = new Date(endYear, 11, 31, 23, 59, 59, 999);
-
-    const yearValues = new Array<number>(YEAR_WINDOW_SIZE).fill(0);
-    for (const w of workouts) {
-      const y = new Date(w.date).getFullYear();
-      if (y >= startYear && y <= endYear) {
-        yearValues[y - startYear] += w.vol || 0;
-      }
-    }
-
-    const maxVal = Math.max(1, ...yearValues);
-
-    for (let i = 0; i < YEAR_WINDOW_SIZE; i++) {
-      const y = startYear + i;
-      const filterStart = new Date(y, 0, 1, 0, 0, 0, 0);
-      const filterEnd = new Date(y, 11, 31, 23, 59, 59, 999);
-      const v = yearValues[i];
-      bars.push({
-        label: String(y),
-        value: v,
-        heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
-        dateIso: filterStart.toISOString(),
-        tooltipDate: String(y),
-        filterStart,
-        filterEnd,
-      });
-    }
-
-    periodLabel = `${startYear} – ${endYear}`;
   }
 
   const total = bars.reduce((sum, b) => sum + b.value, 0);

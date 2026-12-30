@@ -10,12 +10,15 @@ import {
   formatTemplateExerciseSummary,
   formatTonnage,
   getUniqueExercises,
+  getWeekKey,
   groupSetsByExercise,
   groupWorkoutsByMonthWeeks,
   moveArrayItem,
+  parseDecimalInput,
   parseStoredData,
   pluralizeSets,
   pluralizeWorkouts,
+  shiftPeriodDate,
   validateSetInput,
 } from './workoutLogic';
 import type { Workout, WorkoutTemplate } from '../types/workout';
@@ -171,17 +174,22 @@ test('history week grouping and statistics period calculations aggregate accurat
     'month',
     new Date(2026, 11, 6)
   );
-  assert.equal(monthStats.bars.length, 12);
-  assert.equal(monthStats.periodLabel, '2026');
-  assert.equal(monthStats.bars[0].label, 'Янв');
-  assert.equal(monthStats.bars[11].label, 'Дек');
-  assert.equal(monthStats.bars[11].value, 5400);
+  assert.equal(monthStats.bars.length, 5); // Dec 2026 has 5 calendar week slices (1-6, 7-13, 14-20, 21-27, 28-31)
+  assert.equal(monthStats.periodLabel, 'Декабрь 2026');
+  assert.equal(monthStats.bars[0].label, '1–6');
+  assert.equal(monthStats.bars[0].value, 5400);
+  assert.equal(monthStats.total, 5400);
+
+  const prevMonth = shiftPeriodDate(new Date(2026, 2, 31), 'month', -1); // Mar 31 -> Feb 1 (no overflow)
+  assert.equal(prevMonth.getFullYear(), 2026);
+  assert.equal(prevMonth.getMonth(), 1);
+  assert.equal(prevMonth.getDate(), 1);
 
   const multiYearWorkouts: Workout[] = [
     ...workouts,
     {
       id: 3,
-      date: '2024-05-10T12:00:00.000Z',
+      date: '2026-05-10T12:00:00.000Z',
       name: 'СПИНА',
       vol: 4000,
       max: 120,
@@ -193,15 +201,22 @@ test('history week grouping and statistics period calculations aggregate accurat
     'year',
     new Date(2026, 11, 6)
   );
-  assert.equal(yearStats.bars.length, 5);
-  assert.equal(yearStats.periodLabel, '2022 – 2026');
-  assert.deepEqual(
-    yearStats.bars.map((b) => b.label),
-    ['2022', '2023', '2024', '2025', '2026']
-  );
-  assert.equal(yearStats.bars[2].value, 4000);
-  assert.equal(yearStats.bars[4].value, 5400);
+  assert.equal(yearStats.bars.length, 12);
+  assert.equal(yearStats.periodLabel, '2026');
+  assert.equal(yearStats.bars[0].label, 'Янв');
+  assert.equal(yearStats.bars[4].value, 4000); // May
+  assert.equal(yearStats.bars[11].label, 'Дек');
+  assert.equal(yearStats.bars[11].value, 5400);
   assert.equal(yearStats.total, 9400);
+
+  const prevYear = shiftPeriodDate(new Date(2026, 11, 30), 'year', -1);
+  assert.equal(prevYear.getFullYear(), 2025);
+
+  // ISO year-boundary week key monotonicity (Dec 29, 2025 must sort after Dec 1, 2025)
+  assert.ok(
+    getWeekKey(new Date(2025, 11, 29)) > getWeekKey(new Date(2025, 11, 1))
+  );
+  assert.equal(parseDecimalInput('82,5'), 82.5);
 });
 
 test('parseStoredData supports legacy array format and ensures set ids', () => {
