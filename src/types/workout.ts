@@ -57,6 +57,7 @@ export interface WeekFolder {
 export interface ChartBarDatum {
   label: string;
   value: number;
+  count: number;
   heightPercent: number;
   dateIso: string;
   tooltipDate: string;
@@ -67,6 +68,7 @@ export interface ChartBarDatum {
 export interface PeriodStats {
   bars: ChartBarDatum[];
   total: number;
+  workoutCount: number;
   periodLabel: string;
   periodStart: Date;
   periodEnd: Date;
