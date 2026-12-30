@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-up-v10';
+const CACHE_NAME = 'workout-up-v11';
 
 const APP_SHELL_ASSETS = [
   './',
