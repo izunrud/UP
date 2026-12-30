@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Trophy, X } from 'lucide-react';
 import type { PeriodType, Workout } from '../types/workout';
 import {
   calculateExerciseBreakdown,
+  calculateExerciseRecords,
   calculatePeriodStats,
+  formatShortDate,
   formatTonnage,
+  formatWeight,
   shiftPeriodDate,
 } from '../utils/workoutLogic';
 
@@ -30,6 +33,7 @@ export function ProgressView({
   onChangeViewDate,
 }: ProgressViewProps) {
   const [selectedBarIndex, setSelectedBarIndex] = useState<number | null>(null);
+  const [recordsQuery, setRecordsQuery] = useState('');
 
   const stats = useMemo(
     () => calculatePeriodStats(workouts, period, viewDate),
@@ -46,6 +50,17 @@ export function ProgressView({
     const end = selectedBar ? selectedBar.filterEnd : stats.periodEnd;
     return calculateExerciseBreakdown(workouts, start, end);
   }, [workouts, stats.periodStart, stats.periodEnd, selectedBar]);
+
+  const records = useMemo(
+    () => calculateExerciseRecords(workouts),
+    [workouts]
+  );
+
+  const filteredRecords = useMemo(() => {
+    const q = recordsQuery.trim().toUpperCase();
+    if (!q) return records;
+    return records.filter((item) => item.name.includes(q));
+  }, [records, recordsQuery]);
 
   const handleSelectPeriod = (nextPeriod: PeriodType) => {
     setSelectedBarIndex(null);
@@ -69,7 +84,8 @@ export function ProgressView({
             Нет данных для расчёта
           </p>
           <p className="mt-1.5 text-xs text-[#68707E]">
-            Сохраните хотя бы одну тренировку, чтобы увидеть статистику тоннажа
+            Сохраните хотя бы одну тренировку, чтобы увидеть статистику тоннажа и
+            максимумы по упражнениям
           </p>
         </div>
       </section>
@@ -264,6 +280,16 @@ export function ProgressView({
                       {formatTonnage(item.tonnage)}
                     </span>
                   </div>
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-[#68707E]">
+                    <span>Макс. вес</span>
+                    <span className="text-[#9BA1AE]">
+                      <span className="font-semibold text-[#F4F5F7]">
+                        {formatWeight(item.maxWeight)} кг
+                      </span>
+                      <span className="mx-1 text-[#68707E]">×</span>
+                      <span>{item.maxWeightReps} повт.</span>
+                    </span>
+                  </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
                     <div
                       className="h-full rounded-full bg-[#10E881] transition-all duration-300"
@@ -272,6 +298,95 @@ export function ProgressView({
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+        </div>
+
+        {/* All-Time Exercise Records (Max Weight & Max Reps at Max Weight) */}
+        <div className="rounded-2xl border border-white/[0.07] bg-[#121417] p-4 sm:p-6 lg:col-span-12">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Trophy
+                className="h-4 w-4 shrink-0 text-[#10E881]"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+              <h2 className="text-sm font-semibold tracking-wide text-[#9BA1AE]">
+                Максимумы по упражнениям
+              </h2>
+            </div>
+            <span className="font-mono text-xs tabular-nums text-[#68707E]">
+              За всё время · {records.length}
+            </span>
+          </div>
+
+          {records.length > 6 && (
+            <div className="relative mb-4">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#68707E]"
+                aria-hidden="true"
+              />
+              <label htmlFor="records-search-input" className="sr-only">
+                Поиск упражнения
+              </label>
+              <input
+                id="records-search-input"
+                type="text"
+                value={recordsQuery}
+                onChange={(e) => setRecordsQuery(e.target.value)}
+                placeholder="Поиск упражнения..."
+                autoComplete="off"
+                className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#0B0C0F] pr-9 pl-10 text-sm text-[#F4F5F7] placeholder:text-[#68707E] focus:border-[#10E881] focus:outline-none"
+              />
+              {recordsQuery && (
+                <button
+                  type="button"
+                  onClick={() => setRecordsQuery('')}
+                  aria-label="Очистить поиск"
+                  className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#68707E] transition-colors hover:text-[#F4F5F7]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {filteredRecords.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-8 text-center text-xs text-[#68707E]">
+              {records.length === 0
+                ? 'Нет данных о подходах'
+                : 'Упражнения по запросу не найдены'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredRecords.map((record) => {
+                const dateLabel = formatShortDate(record.achievedAt);
+                return (
+                  <div
+                    key={record.name}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-[#0B0C0F] px-3.5 py-3"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-mono text-xs font-bold tracking-wide text-[#F4F5F7] uppercase">
+                        {record.name}
+                      </div>
+                      {dateLabel && (
+                        <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#68707E]">
+                          {dateLabel}
+                        </div>
+                      )}
+                    </div>
+                    <div className="shrink-0 text-right font-mono tabular-nums">
+                      <div className="text-sm font-extrabold text-[#10E881]">
+                        {formatWeight(record.maxWeight)} кг
+                      </div>
+                      <div className="text-[11px] font-medium text-[#9BA1AE]">
+                        × {record.maxWeightReps} повт.
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
