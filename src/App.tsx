@@ -645,19 +645,11 @@ export default function App() {
 
   // History actions
   const handlePrevHistoryMonth = useCallback(() => {
-    setHistoryViewDate((prev) => {
-      const next = new Date(prev);
-      next.setMonth(next.getMonth() - 1);
-      return next;
-    });
+    setHistoryViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
   }, []);
 
   const handleNextHistoryMonth = useCallback(() => {
-    setHistoryViewDate((prev) => {
-      const next = new Date(prev);
-      next.setMonth(next.getMonth() + 1);
-      return next;
-    });
+    setHistoryViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1));
   }, []);
 
   const handleSaveWorkoutEdit = useCallback(
