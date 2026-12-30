@@ -8,6 +8,7 @@ import {
   formatShortDate,
   formatTonnage,
   formatWeight,
+  pluralizeWorkouts,
   shiftPeriodDate,
 } from '../utils/workoutLogic';
 
@@ -97,10 +98,15 @@ export function ProgressView({
       <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12 lg:items-start">
         {/* Chart Panel */}
         <div className="rounded-2xl border border-white/[0.08] bg-[#121418] p-4 sm:p-5 lg:col-span-7">
-          <div className="mb-3.5 flex items-baseline justify-between gap-4">
-            <h1 className="text-sm font-semibold tracking-wide text-[#9BA1AE]">
-              Общий тоннаж
-            </h1>
+          <div className="mb-3.5 flex items-center justify-between gap-4">
+            <div>
+              <h1 className="text-sm font-semibold tracking-wide text-[#9BA1AE]">
+                Общий тоннаж
+              </h1>
+              <p className="mt-0.5 font-mono text-xs font-medium tabular-nums text-[#6E7685]">
+                {pluralizeWorkouts(stats.workoutCount)}
+              </p>
+            </div>
             <span className="font-mono text-2xl font-extrabold tracking-tight tabular-nums text-[#10E881]">
               {formatTonnage(stats.total)}
             </span>
@@ -163,6 +169,10 @@ export function ProgressView({
                 <span className="font-mono font-medium tabular-nums text-[#F4F5F7]">
                   <span className="text-[#9BA1AE]">{selectedBar.tooltipDate}</span>
                   <span className="mx-1.5 text-[#6E7685]">·</span>
+                  <span className="text-[#9BA1AE]">
+                    {pluralizeWorkouts(selectedBar.count)}
+                  </span>
+                  <span className="mx-1.5 text-[#6E7685]">·</span>
                   <span className="text-[#10E881]">
                     {formatTonnage(selectedBar.value)}
                   </span>
@@ -210,7 +220,7 @@ export function ProgressView({
                     type="button"
                     onClick={() => handleBarClick(idx)}
                     aria-pressed={isSelected}
-                    aria-label={`${bar.tooltipDate}: ${formatTonnage(bar.value)}`}
+                    aria-label={`${bar.tooltipDate}: ${formatTonnage(bar.value)}, ${pluralizeWorkouts(bar.count)}`}
                     className="group relative z-10 flex h-full min-w-0 flex-1 flex-col items-center justify-end rounded-t-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881]"
                   >
                     <span
