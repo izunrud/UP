@@ -4,8 +4,10 @@
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "Manrope", system-ui, -apple-system, sans-serif;
   --color-obsidian: #090A0C;
-  --color-surface: #121417;
-  --color-elevated: #1A1D22;
+  --color-well: #0D0F12;
+  --color-surface: #121418;
+  --color-sheet: #171A20;
+  --color-elevated: #1D2128;
   --color-accent: #10E881;
   --color-accent-hover: #0CCF72;
   --color-danger: #F05252;
