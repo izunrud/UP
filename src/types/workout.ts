@@ -76,6 +76,15 @@ export interface ExerciseBreakdownItem {
   name: string;
   tonnage: number;
   percent: number;
+  maxWeight: number;
+  maxWeightReps: number;
+}
+
+export interface ExerciseRecordItem {
+  name: string;
+  maxWeight: number;
+  maxWeightReps: number;
+  achievedAt: string;
 }
 
 export interface ConfirmDialogState {
