@@ -295,10 +295,13 @@ export function calculatePeriodStats(
     periodEnd = new Date(endExclusive.getTime() - 1);
 
     const dayValues = [0, 0, 0, 0, 0, 0, 0];
+    const dayCounts = [0, 0, 0, 0, 0, 0, 0];
     for (const w of workouts) {
       const d = new Date(w.date);
       if (d >= start && d < endExclusive) {
-        dayValues[(d.getDay() + 6) % 7] += w.vol || 0;
+        const idx = (d.getDay() + 6) % 7;
+        dayValues[idx] += w.vol || 0;
+        dayCounts[idx] += 1;
       }
     }
 
@@ -317,6 +320,7 @@ export function calculatePeriodStats(
       bars.push({
         label: labels[i],
         value: v,
+        count: dayCounts[i],
         heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
         dateIso: day.toISOString(),
         tooltipDate: day.toLocaleDateString('ru-RU', {
@@ -349,6 +353,7 @@ export function calculatePeriodStats(
     }
 
     const weekValues = new Array<number>(weekRanges.length).fill(0);
+    const weekCounts = new Array<number>(weekRanges.length).fill(0);
     for (const w of workouts) {
       const d = new Date(w.date);
       if (d >= periodStart && d <= periodEnd) {
@@ -358,6 +363,7 @@ export function calculatePeriodStats(
         );
         if (idx !== -1) {
           weekValues[idx] += w.vol || 0;
+          weekCounts[idx] += 1;
         }
       }
     }
@@ -380,6 +386,7 @@ export function calculatePeriodStats(
       bars.push({
         label,
         value: v,
+        count: weekCounts[i],
         heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
         dateIso: filterStart.toISOString(),
         tooltipDate,
@@ -395,10 +402,13 @@ export function calculatePeriodStats(
     periodEnd = new Date(year, 11, 31, 23, 59, 59, 999);
 
     const monthValues = new Array<number>(12).fill(0);
+    const monthCounts = new Array<number>(12).fill(0);
     for (const w of workouts) {
       const d = new Date(w.date);
       if (d.getFullYear() === year) {
-        monthValues[d.getMonth()] += w.vol || 0;
+        const m = d.getMonth();
+        monthValues[m] += w.vol || 0;
+        monthCounts[m] += 1;
       }
     }
 
@@ -425,6 +435,7 @@ export function calculatePeriodStats(
       bars.push({
         label: labels[m],
         value: v,
+        count: monthCounts[m],
         heightPercent: v === 0 ? 4 : Math.max((v / maxVal) * 100, 8),
         dateIso: filterStart.toISOString(),
         tooltipDate: `${labels[m]} ${year}`,
@@ -437,7 +448,8 @@ export function calculatePeriodStats(
   }
 
   const total = bars.reduce((sum, b) => sum + b.value, 0);
-  return { bars, total, periodLabel, periodStart, periodEnd };
+  const workoutCount = bars.reduce((sum, b) => sum + b.count, 0);
+  return { bars, total, workoutCount, periodLabel, periodStart, periodEnd };
 }
 
 export function formatShortDate(dateIso: string): string {

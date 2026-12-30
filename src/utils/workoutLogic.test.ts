@@ -155,8 +155,11 @@ test('history week grouping and statistics period calculations aggregate accurat
   );
   assert.equal(weekStats.bars.length, 7);
   assert.equal(weekStats.total, 5400);
+  assert.equal(weekStats.workoutCount, 2);
   assert.equal(weekStats.bars[1].value, 2400); // Tuesday
+  assert.equal(weekStats.bars[1].count, 1);
   assert.equal(weekStats.bars[6].value, 3000); // Sunday
+  assert.equal(weekStats.bars[6].count, 1);
 
   const breakdown = calculateExerciseBreakdown(
     workouts,
@@ -178,7 +181,9 @@ test('history week grouping and statistics period calculations aggregate accurat
   assert.equal(monthStats.periodLabel, 'Декабрь 2026');
   assert.equal(monthStats.bars[0].label, '1–6');
   assert.equal(monthStats.bars[0].value, 5400);
+  assert.equal(monthStats.bars[0].count, 2);
   assert.equal(monthStats.total, 5400);
+  assert.equal(monthStats.workoutCount, 2);
 
   const prevMonth = shiftPeriodDate(new Date(2026, 2, 31), 'month', -1); // Mar 31 -> Feb 1 (no overflow)
   assert.equal(prevMonth.getFullYear(), 2026);
@@ -207,7 +212,9 @@ test('history week grouping and statistics period calculations aggregate accurat
   assert.equal(yearStats.bars[4].value, 4000); // May
   assert.equal(yearStats.bars[11].label, 'Дек');
   assert.equal(yearStats.bars[11].value, 5400);
+  assert.equal(yearStats.bars[11].count, 2);
   assert.equal(yearStats.total, 9400);
+  assert.equal(yearStats.workoutCount, 3);
 
   const prevYear = shiftPeriodDate(new Date(2026, 11, 30), 'year', -1);
   assert.equal(prevYear.getFullYear(), 2025);
