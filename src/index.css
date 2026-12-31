@@ -1,13 +1,13 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "Manrope", system-ui, -apple-system, sans-serif;
-  --color-obsidian: #090A0C;
-  --color-well: #0D0F12;
-  --color-surface: #121418;
-  --color-sheet: #171A20;
-  --color-elevated: #1D2128;
+  --color-obsidian: #0A0A0A;
+  --color-well: #111111;
+  --color-surface: #141414;
+  --color-sheet: #191919;
+  --color-elevated: #202020;
   --color-accent: #10E881;
   --color-accent-hover: #0CCF72;
   --color-danger: #F05252;
@@ -24,8 +24,8 @@
   }
 
   html {
-    background-color: #090A0C;
-    color: #F4F5F7;
+    background-color: #0A0A0A;
+    color: #F5F5F5;
     font-family: var(--font-sans);
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
@@ -37,7 +37,7 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
-    background-color: #090A0C;
+    background-color: #0A0A0A;
     touch-action: pan-x pan-y;
   }
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   onAuthStateChanged,
   signInWithPopup,
@@ -790,7 +790,7 @@ export default function App() {
   ]);
 
   return (
-    <div className="min-h-dvh bg-[#090A0C] text-[#F4F5F7]">
+    <div className="min-h-dvh bg-[#0A0A0A] text-[#F5F5F5]">
       <Header
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
