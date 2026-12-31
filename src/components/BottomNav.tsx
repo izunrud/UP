@@ -1,4 +1,4 @@
-import { Activity, Dumbbell, List } from 'lucide-react';
+﻿import { Activity, Dumbbell, List } from 'lucide-react';
 import type { ActiveTab } from '../types/workout';
 
 interface BottomNavProps {
@@ -23,7 +23,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Нижняя навигация"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#0D0F12]/95 backdrop-blur-xl lg:hidden"
+      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#111111]/95 backdrop-blur-xl lg:hidden"
     >
       <div className="mx-auto grid h-[58px] max-w-lg grid-cols-3">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
@@ -35,7 +35,7 @@ export function BottomNav({
               onClick={() => onSelectTab(id)}
               aria-current={active ? 'page' : undefined}
               className={`relative flex min-h-[52px] flex-col items-center justify-center gap-1 px-2 text-[11px] font-semibold tracking-wide whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#10E881] active:scale-[0.97] ${
-                active ? 'text-[#10E881]' : 'text-[#6E7685] hover:text-[#9BA1AE]'
+                active ? 'text-[#10E881]' : 'text-[#71717A] hover:text-[#A1A1AA]'
               }`}
             >
               {active && (

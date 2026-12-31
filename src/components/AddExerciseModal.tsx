@@ -81,7 +81,7 @@ export function AddExerciseModal({
         <div className="relative">
           <label
             htmlFor="add-ex-name"
-            className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+            className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
           >
             Упражнение
           </label>
@@ -106,7 +106,7 @@ export function AddExerciseModal({
             }}
             placeholder="Например, Жим лёжа"
             autoComplete="off"
-            className={`h-12 w-full rounded-xl border bg-[#0D0F12] px-3.5 text-sm font-medium text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none ${
+            className={`h-12 w-full rounded-xl border bg-[#111111] px-3.5 text-sm font-medium text-[#F5F5F5] placeholder:text-[#71717A] focus:outline-none ${
               errors.ex
                 ? 'border-[#F05252]'
                 : 'border-white/[0.1] focus:border-[#10E881]'
@@ -117,7 +117,7 @@ export function AddExerciseModal({
             <div
               role="listbox"
               aria-label="Подсказки упражнений"
-              className="absolute inset-x-0 top-[calc(100%+4px)] z-30 max-h-48 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#1D2128] shadow-xl"
+              className="absolute inset-x-0 top-[calc(100%+4px)] z-30 max-h-48 overflow-y-auto rounded-xl border border-white/[0.12] bg-[#202020] shadow-xl"
             >
               {suggestions.map((item) => (
                 <button
@@ -130,7 +130,7 @@ export function AddExerciseModal({
                     setShowSuggestions(false);
                     weightRef.current?.focus();
                   }}
-                  className="flex min-h-[42px] w-full items-center border-b border-white/[0.06] px-3.5 text-left font-mono text-xs font-medium text-[#F4F5F7] uppercase last:border-b-0 hover:bg-white/[0.05] hover:text-[#10E881]"
+                  className="flex min-h-[42px] w-full items-center border-b border-white/[0.06] px-3.5 text-left font-mono text-xs font-medium text-[#F5F5F5] uppercase last:border-b-0 hover:bg-white/[0.05] hover:text-[#10E881]"
                 >
                   {item}
                 </button>
@@ -144,7 +144,7 @@ export function AddExerciseModal({
           <div>
             <label
               htmlFor="add-ex-weight"
-              className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+              className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
             >
               Вес (кг)
             </label>
@@ -167,7 +167,7 @@ export function AddExerciseModal({
                 }
               }}
               placeholder="80"
-              className={`h-12 w-full rounded-xl border bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none ${
+              className={`h-12 w-full rounded-xl border bg-[#111111] px-3.5 font-mono text-sm tabular-nums text-[#F5F5F5] placeholder:text-[#71717A] focus:outline-none ${
                 errors.w
                   ? 'border-[#F05252]'
                   : 'border-white/[0.1] focus:border-[#10E881]'
@@ -178,7 +178,7 @@ export function AddExerciseModal({
           <div>
             <label
               htmlFor="add-ex-reps"
-              className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+              className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
             >
               Повторы
             </label>
@@ -201,7 +201,7 @@ export function AddExerciseModal({
                 }
               }}
               placeholder="10"
-              className={`h-12 w-full rounded-xl border bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] placeholder:text-[#6E7685] focus:outline-none ${
+              className={`h-12 w-full rounded-xl border bg-[#111111] px-3.5 font-mono text-sm tabular-nums text-[#F5F5F5] placeholder:text-[#71717A] focus:outline-none ${
                 errors.r
                   ? 'border-[#F05252]'
                   : 'border-white/[0.1] focus:border-[#10E881]'
@@ -214,7 +214,7 @@ export function AddExerciseModal({
         <div>
           <label
             htmlFor="add-ex-sets"
-            className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+            className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
           >
             Количество подходов (1–10)
           </label>
@@ -224,7 +224,7 @@ export function AddExerciseModal({
               onClick={() => setSetsCount((c) => Math.max(1, c - 1))}
               disabled={setsCount <= 1}
               aria-label="Уменьшить количество подходов"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0D0F12] text-[#F4F5F7] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#111111] text-[#F5F5F5] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
             >
               <Minus className="h-4 w-4" strokeWidth={2.4} />
             </button>
@@ -242,14 +242,14 @@ export function AddExerciseModal({
                   setSetsCount(Math.min(10, Math.max(1, v)));
                 }
               }}
-              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] text-center font-mono text-base font-semibold tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#111111] text-center font-mono text-base font-semibold tabular-nums text-[#F5F5F5] focus:border-[#10E881] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setSetsCount((c) => Math.min(10, c + 1))}
               disabled={setsCount >= 10}
               aria-label="Увеличить количество подходов"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#0D0F12] text-[#F4F5F7] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#111111] text-[#F5F5F5] transition-colors hover:border-white/[0.2] active:scale-95 disabled:opacity-35"
             >
               <Plus className="h-4 w-4" strokeWidth={2.4} />
             </button>
@@ -266,7 +266,7 @@ export function AddExerciseModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
+            className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#202020] text-sm font-semibold text-[#F5F5F5] transition-colors hover:bg-[#2A2A2A] active:scale-[0.98]"
           >
             Отмена
           </button>

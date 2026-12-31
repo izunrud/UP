@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+﻿import { useEffect, useState, type ReactNode } from 'react';
 
 interface ModalShellProps {
   open: boolean;
@@ -81,7 +81,7 @@ export function ModalShell({
 
       <div
         style={{ maxHeight: sheetMaxHeight }}
-        className={`animate-modal-sheet relative z-10 flex w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl border border-white/[0.08] bg-[#171A20] shadow-2xl sm:rounded-2xl`}
+        className={`animate-modal-sheet relative z-10 flex w-full ${maxWidthClass} flex-col overflow-hidden rounded-t-3xl border border-white/[0.08] bg-[#191919] shadow-2xl sm:rounded-2xl`}
       >
         {/* Mobile drag handle indicator */}
         <div
@@ -92,7 +92,7 @@ export function ModalShell({
         </div>
 
         <div className="shrink-0 px-5 pt-2.5 pb-3 sm:pt-4">
-          <h2 className="text-base font-bold tracking-tight text-[#F4F5F7]">
+          <h2 className="text-base font-bold tracking-tight text-[#F5F5F5]">
             {title}
           </h2>
         </div>
@@ -107,7 +107,7 @@ export function ModalShell({
 
         {footer && (
           <div
-            className={`${bottomPadClass} shrink-0 border-t border-white/[0.06] bg-[#171A20] px-5 pt-3`}
+            className={`${bottomPadClass} shrink-0 border-t border-white/[0.06] bg-[#191919] px-5 pt-3`}
           >
             {footer}
           </div>

@@ -40,7 +40,7 @@ export function TemplatesModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
+            className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#202020] text-sm font-semibold text-[#F5F5F5] transition-colors hover:bg-[#2A2A2A] active:scale-[0.98]"
           >
             Закрыть
           </button>
@@ -59,7 +59,7 @@ export function TemplatesModal({
         {/* Search */}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E7685]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]"
             aria-hidden="true"
           />
           <label htmlFor="tmpl-search-input" className="sr-only">
@@ -72,14 +72,14 @@ export function TemplatesModal({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Поиск шаблонов..."
             autoComplete="off"
-            className="h-11 w-full rounded-xl border border-white/[0.11] bg-[#0D0F12] pr-3.5 pl-10 text-sm text-[#F4F5F7] placeholder:text-[#6E7685] focus:border-[#10E881] focus:outline-none"
+            className="h-11 w-full rounded-xl border border-white/[0.11] bg-[#111111] pr-3.5 pl-10 text-sm text-[#F5F5F5] placeholder:text-[#71717A] focus:border-[#10E881] focus:outline-none"
           />
         </div>
 
         {/* List */}
         <div className="space-y-2.5">
           {filtered.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-7 text-center text-xs text-[#6E7685]">
+            <div className="rounded-xl border border-dashed border-white/[0.08] px-4 py-7 text-center text-xs text-[#71717A]">
               Шаблоны не найдены
             </div>
           ) : (
@@ -91,13 +91,13 @@ export function TemplatesModal({
               return (
                 <div
                   key={t.id}
-                  className="rounded-xl border border-white/[0.08] bg-[#0D0F12] p-3.5"
+                  className="rounded-xl border border-white/[0.08] bg-[#111111] p-3.5"
                 >
                   <div className="mb-3 flex items-baseline justify-between gap-3">
-                    <h3 className="truncate font-mono text-sm font-bold text-[#F4F5F7] uppercase">
+                    <h3 className="truncate font-mono text-sm font-bold text-[#F5F5F5] uppercase">
                       {t.name}
                     </h3>
-                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#6E7685]">
+                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#71717A]">
                       {t.exercises.length} упр. · {totalSets} под.
                     </span>
                   </div>
@@ -115,7 +115,7 @@ export function TemplatesModal({
                       onClick={() => onEdit(t.id)}
                       aria-label={`Редактировать шаблон ${t.name}`}
                       title="Редактировать"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#1D2128] text-[#C5CAD4] transition-colors hover:border-white/[0.22] hover:text-[#F4F5F7] active:scale-95"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#202020] text-[#D4D4D8] transition-colors hover:border-white/[0.22] hover:text-[#F5F5F5] active:scale-95"
                     >
                       <SquarePen className="h-4 w-4" strokeWidth={2} />
                     </button>
@@ -124,7 +124,7 @@ export function TemplatesModal({
                       onClick={() => onDelete(t.id)}
                       aria-label={`Удалить шаблон ${t.name}`}
                       title="Удалить"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#1D2128] text-[#C5CAD4] transition-colors hover:border-[#F05252]/40 hover:bg-[#F05252]/10 hover:text-[#F05252] active:scale-95"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#202020] text-[#D4D4D8] transition-colors hover:border-[#F05252]/40 hover:bg-[#F05252]/10 hover:text-[#F05252] active:scale-95"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={2} />
                     </button>

@@ -17,7 +17,7 @@ export function InstallAppBanner({
     <div
       role="region"
       aria-label="Установка приложения"
-      className="mb-3.5 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#121418] px-3.5 py-2.5 shadow-sm"
+      className="mb-3.5 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#141414] px-3.5 py-2.5 shadow-sm"
     >
       <img
         src="./icons/icon-192.png"
@@ -28,10 +28,10 @@ export function InstallAppBanner({
       />
 
       <div className="min-w-0 flex-1">
-        <div className="truncate text-xs font-bold text-[#F4F5F7]">
+        <div className="truncate text-xs font-bold text-[#F5F5F5]">
           Добавить на главный экран
         </div>
-        <div className="mt-0.5 text-[11px] leading-snug text-[#9BA1AE]">
+        <div className="mt-0.5 text-[11px] leading-snug text-[#A1A1AA]">
           {canPromptInstall ? (
             'Запускайте WORKOUT UP как отдельное приложение'
           ) : isIosSafari ? (
@@ -59,7 +59,7 @@ export function InstallAppBanner({
         type="button"
         onClick={onDismiss}
         aria-label="Скрыть подсказку установки"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#6E7685] transition-colors hover:bg-white/[0.06] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881]"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#71717A] transition-colors hover:bg-white/[0.06] hover:text-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-[#10E881]"
       >
         <X className="h-4 w-4" strokeWidth={2} />
       </button>

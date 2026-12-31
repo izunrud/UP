@@ -131,10 +131,10 @@ export function WorkoutView({
       {/* Top workout setup bar */}
       <div className="mb-4 flex flex-col gap-3 lg:mb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="w-full lg:max-w-lg">
-          <p className="mb-2 text-center font-mono text-xs font-medium tracking-wider text-[#9BA1AE] lg:text-left">
+          <p className="mb-2 text-center font-mono text-xs font-medium tracking-wider text-[#A1A1AA] lg:text-left">
             {todayLabel}
           </p>
-          <div className="relative flex items-center rounded-2xl border border-white/[0.08] bg-[#121418] transition-colors duration-150 focus-within:border-[#10E881]">
+          <div className="relative flex items-center rounded-2xl border border-white/[0.08] bg-[#141414] transition-colors duration-150 focus-within:border-[#10E881]">
             <label htmlFor="workout-name-input" className="sr-only">
               Название тренировки
             </label>
@@ -145,14 +145,14 @@ export function WorkoutView({
               onChange={(e) => onWorkoutNameChange(e.target.value)}
               placeholder="Название тренировки"
               autoComplete="off"
-              className="h-12 w-full bg-transparent px-14 text-center text-[15px] font-semibold tracking-wide text-[#F4F5F7] placeholder:font-normal placeholder:text-[#6E7685] focus:outline-none lg:pr-14 lg:pl-4 lg:text-left"
+              className="h-12 w-full bg-transparent px-14 text-center text-[15px] font-semibold tracking-wide text-[#F5F5F5] placeholder:font-normal placeholder:text-[#71717A] focus:outline-none lg:pr-14 lg:pl-4 lg:text-left"
             />
             <button
               type="button"
               onClick={onOpenTemplates}
               aria-label="Шаблоны тренировок"
               title="Шаблоны тренировок"
-              className="absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.11] bg-[#1D2128] text-[#9BA1AE] transition-all duration-150 hover:border-white/[0.2] hover:bg-[#252A33] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95 active:bg-[#10E881] active:text-[#07120C]"
+              className="absolute right-1.5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.11] bg-[#202020] text-[#A1A1AA] transition-all duration-150 hover:border-white/[0.2] hover:bg-[#2A2A2A] hover:text-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95 active:bg-[#10E881] active:text-[#07120C]"
             >
               <FileText className="h-[18px] w-[18px]" strokeWidth={2} />
             </button>
@@ -165,7 +165,7 @@ export function WorkoutView({
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.11] bg-[#1D2128] px-4 text-sm font-semibold text-[#F4F5F7] whitespace-nowrap transition-all duration-150 hover:border-white/[0.2] hover:bg-[#252A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-[0.98]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.11] bg-[#202020] px-4 text-sm font-semibold text-[#F5F5F5] whitespace-nowrap transition-all duration-150 hover:border-white/[0.2] hover:bg-[#2A2A2A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-[0.98]"
             >
               <Plus className="h-4 w-4 text-[#10E881]" strokeWidth={2.5} />
               <span>Упражнение</span>
@@ -184,9 +184,9 @@ export function WorkoutView({
 
       {/* Exercise cards list */}
       {groups.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/[0.08] bg-[#121418]/60 px-6 py-10 text-center">
-          <p className="text-sm font-medium text-[#9BA1AE]">Подходов нет</p>
-          <p className="mt-1.5 text-xs text-[#6E7685]">
+        <div className="rounded-2xl border border-dashed border-white/[0.08] bg-[#141414]/60 px-6 py-10 text-center">
+          <p className="text-sm font-medium text-[#A1A1AA]">Подходов нет</p>
+          <p className="mt-1.5 text-xs text-[#71717A]">
             {hasName
               ? 'Нажмите «Упражнение», чтобы добавить подходы'
               : 'Введите название тренировки или выберите шаблон'}
@@ -199,7 +199,7 @@ export function WorkoutView({
             return (
               <article
                 key={group.name}
-                className={`rounded-2xl border bg-[#121418] p-4 transition-colors duration-150 sm:p-4.5 ${
+                className={`rounded-2xl border bg-[#141414] p-4 transition-colors duration-150 sm:p-4.5 ${
                   isEditing
                     ? 'border-white/[0.2]'
                     : 'border-white/[0.08]'
@@ -219,10 +219,10 @@ export function WorkoutView({
                           commitEdit(group.name);
                         }
                       }}
-                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/[0.14] bg-[#1D2128] px-3 font-mono text-sm font-semibold text-[#10E881] uppercase focus:border-[#10E881] focus:outline-none"
+                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/[0.14] bg-[#202020] px-3 font-mono text-sm font-semibold text-[#10E881] uppercase focus:border-[#10E881] focus:outline-none"
                     />
                   ) : (
-                    <h2 className="min-w-0 flex-1 truncate font-mono text-[14px] font-bold tracking-wide text-[#F4F5F7] uppercase">
+                    <h2 className="min-w-0 flex-1 truncate font-mono text-[14px] font-bold tracking-wide text-[#F5F5F5] uppercase">
                       {group.name}
                     </h2>
                   )}
@@ -245,7 +245,7 @@ export function WorkoutView({
                       className={`flex h-9 shrink-0 items-center justify-center rounded-lg transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95 ${
                         isEditing
                           ? 'gap-1.5 bg-[#10E881] px-3 text-xs font-bold text-[#07120C] hover:bg-[#0CCF72]'
-                          : 'w-9 border border-white/[0.12] bg-[#1D2128] text-[#C5CAD4] hover:border-white/[0.22] hover:text-[#F4F5F7]'
+                          : 'w-9 border border-white/[0.12] bg-[#202020] text-[#D4D4D8] hover:border-white/[0.22] hover:text-[#F5F5F5]'
                       }`}
                     >
                       {isEditing ? (
@@ -263,7 +263,7 @@ export function WorkoutView({
                         type="button"
                         onClick={() => onRemoveExercise(group.name)}
                         aria-label={`Удалить упражнение ${group.name}`}
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#1D2128] text-[#C5CAD4] transition-colors duration-150 hover:border-[#F05252]/40 hover:bg-[#F05252]/10 hover:text-[#F05252] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F05252] active:scale-95"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#202020] text-[#D4D4D8] transition-colors duration-150 hover:border-[#F05252]/40 hover:bg-[#F05252]/10 hover:text-[#F05252] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F05252] active:scale-95"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={2} />
                       </button>
@@ -274,7 +274,7 @@ export function WorkoutView({
                 {/* Sets body */}
                 {isEditing ? (
                   <div className="space-y-2">
-                    <div className="grid grid-cols-[28px_1fr_1fr_40px] items-center gap-2 px-1 text-[11px] font-medium text-[#6E7685]">
+                    <div className="grid grid-cols-[28px_1fr_1fr_40px] items-center gap-2 px-1 text-[11px] font-medium text-[#71717A]">
                       <span>#</span>
                       <span>Вес, кг</span>
                       <span>Повторы</span>
@@ -290,7 +290,7 @@ export function WorkoutView({
                           key={set.id}
                           className="grid grid-cols-[28px_1fr_1fr_40px] items-center gap-2"
                         >
-                          <span className="font-mono text-xs tabular-nums text-[#6E7685]">
+                          <span className="font-mono text-xs tabular-nums text-[#71717A]">
                             #{idx + 1}
                           </span>
                           <input
@@ -315,7 +315,7 @@ export function WorkoutView({
                                 commitEdit(group.name);
                               }
                             }}
-                            className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#1D2128] px-2.5 text-center font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+                            className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#202020] px-2.5 text-center font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#10E881] focus:outline-none"
                           />
                           <input
                             type="number"
@@ -339,13 +339,13 @@ export function WorkoutView({
                                 commitEdit(group.name);
                               }
                             }}
-                            className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#1D2128] px-2.5 text-center font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+                            className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#202020] px-2.5 text-center font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#10E881] focus:outline-none"
                           />
                           <button
                             type="button"
                             onClick={() => onRemoveSet(set.id)}
                             aria-label={`Удалить подход ${idx + 1} из ${group.name}`}
-                            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#6E7685] transition-colors hover:bg-[#F05252]/12 hover:text-[#F05252] focus-visible:outline-2 focus-visible:outline-[#F05252] active:scale-95"
+                            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#71717A] transition-colors hover:bg-[#F05252]/12 hover:text-[#F05252] focus-visible:outline-2 focus-visible:outline-[#F05252] active:scale-95"
                           >
                             <X className="h-4 w-4" strokeWidth={2.2} />
                           </button>
@@ -356,7 +356,7 @@ export function WorkoutView({
                     <button
                       type="button"
                       onClick={() => onAddSetToExercise(group.name)}
-                      className="mt-2 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.14] text-xs font-semibold text-[#9BA1AE] transition-colors hover:border-white/[0.24] hover:bg-white/[0.04] hover:text-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-[0.99]"
+                      className="mt-2 flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.14] text-xs font-semibold text-[#A1A1AA] transition-colors hover:border-white/[0.24] hover:bg-white/[0.04] hover:text-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-[#10E881] active:scale-[0.99]"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
                       <span>Добавить подход</span>
@@ -369,12 +369,12 @@ export function WorkoutView({
                         key={set.id}
                         className="flex items-center justify-between py-2.5 first:pt-1 last:pb-0"
                       >
-                        <span className="font-mono text-xs tabular-nums text-[#6E7685]">
+                        <span className="font-mono text-xs tabular-nums text-[#71717A]">
                           #{idx + 1}
                         </span>
-                        <span className="font-mono text-sm font-medium tabular-nums text-[#F4F5F7]">
+                        <span className="font-mono text-sm font-medium tabular-nums text-[#F5F5F5]">
                           {formatWeight(set.w)}
-                          <span className="mx-1.5 text-[#6E7685]">×</span>
+                          <span className="mx-1.5 text-[#71717A]">×</span>
                           {set.r}
                         </span>
                       </div>
@@ -390,7 +390,7 @@ export function WorkoutView({
       {/* Mobile contextual bottom bar (visible when workout name >= 2 chars and keyboard closed) */}
       {hasName && !keyboardOpen && (
         <div
-          className="fixed inset-x-0 z-30 border-t border-white/[0.08] bg-[#0D0F12]/95 px-4 py-2 backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 z-30 border-t border-white/[0.08] bg-[#111111]/95 px-4 py-2 backdrop-blur-xl lg:hidden"
           style={{
             bottom: 'var(--bottom-nav-height)',
           }}
@@ -399,7 +399,7 @@ export function WorkoutView({
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/[0.11] bg-[#1D2128] px-3 text-sm font-semibold text-[#F4F5F7] whitespace-nowrap transition-all duration-150 active:scale-[0.98] active:bg-[#252A33]"
+              className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/[0.11] bg-[#202020] px-3 text-sm font-semibold text-[#F5F5F5] whitespace-nowrap transition-all duration-150 active:scale-[0.98] active:bg-[#2A2A2A]"
             >
               <Plus className="h-4 w-4 text-[#10E881]" strokeWidth={2.5} />
               <span>Упражнение</span>

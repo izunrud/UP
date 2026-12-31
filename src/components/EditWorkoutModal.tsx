@@ -109,7 +109,7 @@ export function EditWorkoutModal({
           <div>
             <label
               htmlFor="edit-workout-name"
-              className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+              className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
             >
               Название тренировки
             </label>
@@ -120,13 +120,13 @@ export function EditWorkoutModal({
               onChange={(e) => setName(e.target.value)}
               placeholder="Название тренировки"
               autoComplete="off"
-              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 text-sm font-semibold text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+              className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#111111] px-3.5 text-sm font-semibold text-[#F5F5F5] focus:border-[#10E881] focus:outline-none"
             />
           </div>
 
           {groups.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-medium text-[#9BA1AE]">
+              <p className="mb-2 text-xs font-medium text-[#A1A1AA]">
                 Выберите упражнение
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -143,7 +143,7 @@ export function EditWorkoutModal({
                       className={`min-h-[44px] truncate rounded-xl border px-3 py-2 text-center font-mono text-xs font-semibold uppercase transition-colors ${
                         active
                           ? 'border-[#10E881] bg-[#10E881] text-[#07120C]'
-                          : 'border-white/[0.08] bg-[#0D0F12] text-[#9BA1AE] hover:border-white/[0.16] hover:text-[#F4F5F7]'
+                          : 'border-white/[0.08] bg-[#111111] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F5F5F5]'
                       }`}
                     >
                       {g.name}
@@ -156,7 +156,7 @@ export function EditWorkoutModal({
 
           {activeGroup && (
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#9BA1AE]">
+              <p className="text-xs font-medium text-[#A1A1AA]">
                 Выберите подход
               </p>
               {activeGroup.sets.map((s, idx) => {
@@ -167,7 +167,7 @@ export function EditWorkoutModal({
                     className={`flex items-center justify-between rounded-xl border transition-colors ${
                       active
                         ? 'border-[#10E881] bg-[#10E881] text-[#07120C]'
-                        : 'border-white/[0.08] bg-[#0D0F12] text-[#F4F5F7]'
+                        : 'border-white/[0.08] bg-[#111111] text-[#F5F5F5]'
                     }`}
                   >
                     <button
@@ -177,7 +177,7 @@ export function EditWorkoutModal({
                     >
                       <span
                         className={`text-xs ${
-                          active ? 'text-[#07120C]/70' : 'text-[#6E7685]'
+                          active ? 'text-[#07120C]/70' : 'text-[#71717A]'
                         }`}
                       >
                         Подход #{idx + 1}
@@ -193,7 +193,7 @@ export function EditWorkoutModal({
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-r-xl transition-colors ${
                         active
                           ? 'text-[#07120C]/70 hover:text-[#07120C]'
-                          : 'text-[#6E7685] hover:text-[#F05252]'
+                          : 'text-[#71717A] hover:text-[#F05252]'
                       }`}
                     >
                       <X className="h-4 w-4" strokeWidth={2.2} />
@@ -209,7 +209,7 @@ export function EditWorkoutModal({
               <div>
                 <label
                   htmlFor="edit-set-weight"
-                  className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+                  className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
                 >
                   Вес (кг)
                 </label>
@@ -221,13 +221,13 @@ export function EditWorkoutModal({
                   inputMode="decimal"
                   value={editW}
                   onChange={(e) => setEditW(e.target.value)}
-                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#111111] px-3.5 font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#10E881] focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="edit-set-reps"
-                  className="mb-1.5 block text-xs font-medium text-[#9BA1AE]"
+                  className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
                 >
                   Повторы
                 </label>
@@ -239,7 +239,7 @@ export function EditWorkoutModal({
                   inputMode="numeric"
                   value={editR}
                   onChange={(e) => setEditR(e.target.value)}
-                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#0D0F12] px-3.5 font-mono text-sm tabular-nums text-[#F4F5F7] focus:border-[#10E881] focus:outline-none"
+                  className="h-12 w-full rounded-xl border border-white/[0.1] bg-[#111111] px-3.5 font-mono text-sm tabular-nums text-[#F5F5F5] focus:border-[#10E881] focus:outline-none"
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export function EditWorkoutModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
+              className="h-11 flex-1 rounded-xl border border-white/[0.11] bg-[#202020] text-sm font-semibold text-[#F5F5F5] transition-colors hover:bg-[#2A2A2A] active:scale-[0.98]"
             >
               Отмена
             </button>

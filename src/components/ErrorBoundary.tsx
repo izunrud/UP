@@ -1,4 +1,4 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+﻿import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 interface ErrorBoundaryProps {
@@ -48,15 +48,15 @@ export class ErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-dvh items-center justify-center bg-[#090A0C] px-5 text-[#F4F5F7]">
-          <div className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#171A20] p-6 text-center shadow-2xl">
+        <div className="flex min-h-dvh items-center justify-center bg-[#0A0A0A] px-5 text-[#F5F5F5]">
+          <div className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#191919] p-6 text-center shadow-2xl">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#F05252]/30 bg-[#F05252]/10 text-[#F05252]">
               <AlertTriangle className="h-6 w-6" strokeWidth={2} />
             </div>
-            <h1 className="text-base font-bold text-[#F4F5F7]">
+            <h1 className="text-base font-bold text-[#F5F5F5]">
               Что-то пошло не так
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#9BA1AE]">
+            <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
               {this.state.message}
             </p>
             <button

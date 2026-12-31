@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import type { User } from 'firebase/auth';
 import { Cloud, Download, Loader2, LogOut, Share } from 'lucide-react';
 import { ModalShell } from './ModalShell';
@@ -84,7 +84,7 @@ export function AccountModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-11 rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
+              className="h-11 rounded-xl border border-white/[0.11] bg-[#202020] text-sm font-semibold text-[#F5F5F5] transition-colors hover:bg-[#2A2A2A] active:scale-[0.98]"
             >
               Закрыть
             </button>
@@ -106,7 +106,7 @@ export function AccountModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-11 w-full rounded-xl border border-white/[0.11] bg-[#1D2128] text-sm font-semibold text-[#F4F5F7] transition-colors hover:bg-[#252A33] active:scale-[0.98]"
+            className="h-11 w-full rounded-xl border border-white/[0.11] bg-[#202020] text-sm font-semibold text-[#F5F5F5] transition-colors hover:bg-[#2A2A2A] active:scale-[0.98]"
           >
             Закрыть
           </button>
@@ -115,7 +115,7 @@ export function AccountModal({
     >
       {user ? (
         <div className="space-y-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0D0F12] p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#111111] p-3">
             {showPhoto ? (
               <img
                 src={user.photoURL!}
@@ -125,41 +125,41 @@ export function AccountModal({
                 className="h-11 w-11 shrink-0 rounded-full border border-white/[0.12] object-cover"
               />
             ) : (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#1D2128] text-base font-extrabold text-[#F4F5F7]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#202020] text-base font-extrabold text-[#F5F5F5]">
                 {initial}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-bold text-[#F4F5F7]">
+              <div className="truncate text-sm font-bold text-[#F5F5F5]">
                 {user.displayName || 'Пользователь Google'}
               </div>
               {user.email && (
-                <div className="mt-0.5 truncate text-xs text-[#9BA1AE]">
+                <div className="mt-0.5 truncate text-xs text-[#A1A1AA]">
                   {user.email}
                 </div>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5 text-xs font-medium text-[#C5CAD4]">
+          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#111111] px-3.5 py-2.5 text-xs font-medium text-[#D4D4D8]">
             <Cloud className="h-4 w-4 shrink-0 text-[#10E881]" strokeWidth={2} />
             <span>Тренировки, шаблоны и статистика сохраняются в облаке</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5">
-              <div className="text-[11px] font-medium text-[#6E7685]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#111111] px-3.5 py-2.5">
+              <div className="text-[11px] font-medium text-[#71717A]">
                 Тренировок
               </div>
-              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-[#F4F5F7]">
+              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-[#F5F5F5]">
                 {workoutsCount}
               </div>
             </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5">
-              <div className="text-[11px] font-medium text-[#6E7685]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#111111] px-3.5 py-2.5">
+              <div className="text-[11px] font-medium text-[#71717A]">
                 Шаблонов
               </div>
-              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-[#F4F5F7]">
+              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-[#F5F5F5]">
                 {templatesCount}
               </div>
             </div>
@@ -167,14 +167,14 @@ export function AccountModal({
         </div>
       ) : (
         <div className="space-y-3.5">
-          <p className="text-sm leading-relaxed text-[#9BA1AE]">
+          <p className="text-sm leading-relaxed text-[#A1A1AA]">
             Войдите через Google-аккаунт, чтобы ваша история тренировок,
             статистика и шаблоны автоматически сохранялись в облаке и не
             потерялись при смене телефона.
           </p>
 
           {hasLocalData && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#0D0F12] px-3.5 py-2.5 text-xs leading-relaxed text-[#C5CAD4]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#111111] px-3.5 py-2.5 text-xs leading-relaxed text-[#D4D4D8]">
               На устройстве уже есть записи (тренировок: {workoutsCount},
               шаблонов: {templatesCount}). После входа они автоматически
               перенесутся в ваш аккаунт.
@@ -194,10 +194,10 @@ export function AccountModal({
             type="button"
             onClick={onSignInGoogle}
             disabled={authBusy}
-            className="inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F4F5F7] px-4 text-sm font-bold text-[#090A0C] transition-colors hover:bg-white active:scale-[0.98] disabled:opacity-60"
+            className="inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F5F5F5] px-4 text-sm font-bold text-[#0A0A0A] transition-colors hover:bg-white active:scale-[0.98] disabled:opacity-60"
           >
             {authBusy ? (
-              <Loader2 className="h-4 w-4 animate-spin text-[#090A0C]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#0A0A0A]" />
             ) : (
               <GoogleLogo className="h-4 w-4 shrink-0" />
             )}
@@ -207,7 +207,7 @@ export function AccountModal({
       )}
 
       {canShowInstallUi && (
-        <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0D0F12] p-3">
+        <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#111111] p-3">
           <img
             src="./icons/icon-192.png"
             alt=""
@@ -216,10 +216,10 @@ export function AccountModal({
             className="h-9 w-9 shrink-0 rounded-lg"
           />
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-bold text-[#F4F5F7]">
+            <div className="text-xs font-bold text-[#F5F5F5]">
               Приложение на экран телефона
             </div>
-            <div className="mt-0.5 text-[11px] leading-snug text-[#9BA1AE]">
+            <div className="mt-0.5 text-[11px] leading-snug text-[#A1A1AA]">
               {canPromptInstall ? (
                 'Быстрый запуск без адресной строки'
               ) : isIosSafari ? (
