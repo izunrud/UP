@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'workout-up-v13';
+﻿const CACHE_NAME = 'workout-up-v14';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -12,7 +12,19 @@ const APP_SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        APP_SHELL_ASSETS.map((asset) =>
+          fetch(new Request(asset, { cache: 'no-cache' }))
+            .then((response) => {
+              if (response.ok) {
+                return cache.put(asset, response);
+              }
+            })
+            .catch(() => undefined)
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -42,7 +54,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(new Request(request.url, { cache: 'no-cache' }))
         .then((response) => {
           if (response.ok && response.type === 'basic') {
             const copy = response.clone();
