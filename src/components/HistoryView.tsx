@@ -62,22 +62,10 @@ export function HistoryView({
 
   return (
     <section aria-label="История тренировок" className="pb-24 lg:pb-10">
-      {/* Header row — Export & Import removed as requested; only Clean Clear action remains */}
-      <div className="mb-3.5 flex items-center justify-between gap-4">
+      <div className="mb-3.5">
         <h1 className="text-lg font-bold tracking-tight text-[#F5F5F5]">
           История тренировок
         </h1>
-        {hasWorkouts && (
-          <button
-            type="button"
-            onClick={onClearAllHistory}
-            aria-label="Очистить всю историю"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.11] bg-[#202020] px-3 text-xs font-semibold text-[#E4E4E7] whitespace-nowrap transition-colors duration-150 hover:border-white/[0.2] hover:bg-[#2A2A2A] hover:text-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10E881] active:scale-95"
-          >
-            <Trash2 className="h-3.5 w-3.5 text-[#A1A1AA]" strokeWidth={2} aria-hidden="true" />
-            <span>Очистить</span>
-          </button>
-        )}
       </div>
 
       {!hasWorkouts ? (
@@ -293,6 +281,18 @@ export function HistoryView({
               })}
             </div>
           )}
+
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={onClearAllHistory}
+              aria-label="Очистить всю историю"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-xs font-medium text-[#71717A] transition-colors duration-150 hover:bg-[#F05252]/10 hover:text-[#F05252] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F05252] active:scale-95"
+            >
+              <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+              <span>Очистить всю историю</span>
+            </button>
+          </div>
         </>
       )}
     </section>
