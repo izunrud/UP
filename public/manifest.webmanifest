@@ -1,4 +1,4 @@
-{
+﻿{
   "id": "./",
   "name": "WORKOUT UP",
   "short_name": "WORKOUT UP",
@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#090A0C",
-  "theme_color": "#090A0C",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "categories": ["fitness", "health", "sports"],
   "icons": [
     {
